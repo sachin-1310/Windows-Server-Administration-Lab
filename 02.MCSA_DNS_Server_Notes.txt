@@ -1,0 +1,95 @@
+DNS SERVER FUNDAMENTALS 
+
+1.  What is DNS?
+    Ans: DNS (Domain Name System) is an Application Layer
+    protocol that translates domain names into IP addresses and viceversa.
+
+2.  DNS Ports
+
+-   UDP Port 53: Normal DNS queries
+-   TCP Port 53: Zone transfers (AXFR/IXFR) and large responses
+
+3.  FQDN Example: server01.company.local
+
+-   Hostname: server01
+-   Domain: company.local
+
+4.  DNS Query Types Recursive Query:
+
+-   DNS server must return the final answer or an error.
+
+Iterative Query: - DNS server returns the best referral available.
+
+5.  Lookup Zones Forward Lookup Zone:-> Hostname -> IP Address
+
+    Reverse Lookup Zone: - IP Address -> Hostname - Uses in-addr.arpa
+
+6.  DNS Zone Types
+Primary Zone:
+Read/Write
+Master copy
+Stored in .dns file
+
+Secondary Zone: 
+Read Only
+Updated using AXFR/IXFR
+
+Stub Zone:
+Its Contains SOA, NS and Host (A) records of name servers.
+
+
+Active Directory Integrated Zone: - 
+Stored in NTDS.DIT - Multi-master
+replication - Secure Dynamic Updates - Recommended for AD
+
+
+7.  DNS Resource Records
+A : Hostname -> IPv4 AAAA : Hostname -> IPv6
+CNAME : Alias record 
+MX : Mail server record 
+PTR : IP -> Hostname 
+NS : Authoritative name server 
+SOA : Zone information 
+SRV : Service location (LDAP, Kerberos, GC)
+
+8.  Dynamic DNS (DDNS)
+:- Automatically registers and updates DNS records.
+
+9.  Secure Dynamic Updates
+-   Available only with AD Integrated Zones.
+-   Allows only authenticated computers to update records.
+
+10. Forwarders
+-   Forward all unresolved queries to another DNS server.
+
+11. Conditional Forwarders
+-   Forward queries only for a specific domain.
+
+12. Root Hints
+-   Used when no forwarder is configured.
+
+13. TTL (Time To Live)
+-   Determines how long DNS records remain cached.
+
+14. Aging and Scavenging
+-   Removes stale DNS records.
+
+15. Useful Commands: 
+ipconfig
+displaydns 
+ipconfig /flushdns 
+ipconfig /registerdns 
+nslookup Resolve-DnsName google.com
+ping google.com
+Get-DnsServerResourceRecord
+
+Interview Questions 
+1. What is DNS? 
+2. What port does DNS use? 
+3.Difference between Recursive and Iterative Query? 
+4. Difference between
+Primary and Secondary Zone? 
+5. Difference between Forward and Reverse Lookup Zone? 
+6. Why use AD Integrated Zone? 
+7. Purpose of SRV Record? 
+8.Difference between Forwarder and Conditional Forwarder?

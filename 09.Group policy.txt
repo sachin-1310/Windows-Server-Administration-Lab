@@ -1,0 +1,341 @@
+=========================================================
+        GROUP POLICY OBJECT (GPO) - COMPLETE NOTES
+=========================================================
+1. WHAT IS GROUP POLICY (GPO)?
+=========================================================
+Definition: Group Policy is a feature in Active Directory that allows administrators to centrally manage and configure Windows
+computers and user settings across the domain.
+
+Using GPO, administrators can:
+- Configure security settings
+- Install software
+- Run startup and logon scripts
+- Configure desktop settings
+- Restrict Control Panel access
+- Enforce password policies
+- Configure Windows Firewall
+- Map network drives
+- Deploy printers
+
+=========================================================
+2. GPO PROCESSING ORDER (LSDOU)
+=========================================================
+Group Policies are processed in the following order:
+1. Local Policy
+2. Site Policy
+3. Domain Policy
+4. Organizational Unit (OU) Policy
+
+LSDOU =
+L = Local
+S = Site
+D = Domain
+OU = Organizational Unit
+
+Example:
+Computer
+↓
+Local Policy
+↓
+Site Policy
+↓
+Domain Policy
+↓
+OU Policy
+The Last Policy Applied Wins.
+=========================================================
+3. GPO PRECEDENCE RULES
+=========================================================
+Default Rule Last policy applied has the highest priority.
+Example:
+Local Policy
+      ↓
+Site Policy
+      ↓
+Domain Policy
+      ↓
+OU Policy
+If the same setting exists in multiple GPOs, the OU GPO takes precedence because it is processed last.
+
+=========================================================
+4. BLOCK INHERITANCE
+=========================================================
+Definition: Block Inheritance prevents GPOs from parent containers (Domain or Parent OU) from applying to a child OU.
+Example:
+
+Domain
+│
+├── HR
+│
+└── IT
+     │
+     └── Support
+
+If Block Inheritance is enabled on the IT OU:
+
+✔ Domain GPO is blocked.
+✔ Parent OU GPO is blocked.
+✔ Only IT OU GPO applies.
+Note: Enforced GPOs can still apply even if Block Inheritance is enabled.
+
+=========================================================
+5. ENFORCED (NO OVERRIDE)
+=========================================================
+Definition: Enforced ensures that a GPO always applies, even if Block Inheritance is enabled on child OUs.
+
+Example:
+Domain GPO (Enforced)
+↓
+HR OU (Block Inheritance)
+Result: The Domain GPO is still applied.
+
+=========================================================
+6. GPO SECTIONS
+=========================================================
+
+A. COMPUTER CONFIGURATION
+---------------------------------------------------------
+Applies To: Computer Objects
+Processed: At Computer Startup
+
+Examples:
+- Startup Scripts
+- Security Baseline
+- Windows Firewall
+- BitLocker
+- Software Deployment
+- Windows Updates
+- Registry Settings
+- Password Policies
+
+=========================================================
+B. USER CONFIGURATION
+---------------------------------------------------------
+Applies To: User Objects
+Processed: At User Logon
+
+Examples:
+- Desktop Wallpaper
+- Drive Mapping
+- Folder Redirection
+- Logon Scripts
+- Printer Mapping
+- Start Menu Settings
+- Taskbar Settings
+- Control Panel Restrictions
+
+=========================================================
+7. HOW TO CREATE A NEW GROUP POLICY
+=========================================================
+Method 1: Using Group Policy Management Console (GPMC)
+Step 1:
+Open Run
+Type:gpmc.msc
+
+Step 2:
+Expand
+Forest
+   ↓
+Domains
+   ↓
+company.local
+
+Step 3:
+Right-click
+Group Policy Objects
+↓
+New
+Step 4:
+Enter Policy Name
+Example: Password Policy
+or
+Desktop Wallpaper Policy
+Click OK. The new GPO is created.
+
+=========================================================
+8. HOW TO LINK A GPO TO A PARTICULAR OU
+=========================================================
+
+Example OU Structure
+
+company.local
+│
+├── HR
+├── IT
+├── Finance
+└── Sales
+
+Suppose you want the policy to apply only to the IT OU.
+Step 1:
+Open gpmc.msc
+
+Step 2:Expand
+Forest
+   ↓
+Domains
+   ↓
+company.local
+
+Step 3:Select the OU
+Example: IT
+
+Step 4:
+Right-click
+
+IT OU
+↓
+Link an Existing GPO
+Step 5:
+Select
+Desktop Wallpaper Policy
+↓
+Click OK
+Result:
+The policy is linked only to the IT OU. Only users/computers inside the IT OU receive the policy.
+=========================================================
+9. CREATE AND LINK A GPO IN ONE STEP
+=========================================================
+
+Right-click the target OU
+↓
+Create a GPO in this domain, and Link it here...
+↓
+Enter GPO Name
+↓
+Click OK This creates the GPO and links it to the selected OU in a single step.
+
+=========================================================
+10. EDIT A GPO
+=========================================================
+
+Right-click the GPO
+↓
+Edit
+Group Policy Management Editor opens.
+
+Navigate to:
+Computer Configuration
+OR
+User Configuration
+Configure the required settings.
+
+Example:
+User Configuration
+  ↓
+Administrative Templates
+  ↓
+Desktop
+  ↓
+Desktop Wallpaper
+
+=========================================================
+11. FORCE GROUP POLICY UPDATE
+=========================================================
+Command Prompt: gpupdate /force
+Purpose: Immediately refreshes both Computer and User policies.
+
+=========================================================
+12. VERIFY APPLIED POLICIES
+=========================================================
+Display Applied Policies
+gpresult /r
+Generate Detailed HTML Report
+gpresult /h C:\GPOReport.html
+Open Report start C:\GPOReport.html
+
+=========================================================
+13. COMMON GPO COMMANDS
+=========================================================
+Open Group Policy Management
+gpmc.msc
+
+---------------------------------------------------------
+Open Local Group Policy
+gpedit.msc
+
+---------------------------------------------------------
+Refresh Group Policy
+gpupdate /force
+---------------------------------------------------------
+View Applied Policies
+gpresult /r
+---------------------------------------------------------
+Generate HTML Report
+gpresult /h report.html
+---------------------------------------------------------
+Open Resultant Set of Policy (RSoP)
+rsop.msc
+
+=========================================================
+14. COMMON GPO INTERVIEW QUESTIONS
+=========================================================
+Q1. What is Group Policy?
+Answer:Group Policy is a Windows feature that allows administrators to centrally manage user and computer settings in an Active
+Directory environment.
+
+---------------------------------------------------------
+Q2. What is LSDOU?
+Answer:
+L = Local
+S = Site
+D = Domain
+OU = Organizational Unit Policies are processed in this order.
+
+---------------------------------------------------------
+Q3. Which GPO has the highest priority?
+Answer: The last applied GPO has the highest priority. Normally: OU Policy
+---------------------------------------------------------
+Q4. What is Block Inheritance?
+Answer: Block Inheritance prevents GPOs from parent containers from being inherited by a child OU.
+
+---------------------------------------------------------
+Q5. What is Enforced?
+Answer: Enforced forces a GPO to apply even if Block Inheritance is enabled on child OUs.
+
+---------------------------------------------------------
+
+Q6. What is the difference between Computer Configuration and User Configuration?
+Answer:
+Computer Configuration:
+- Applies to computers
+- Processes at startup
+
+User Configuration:
+- Applies to users
+- Processes at user logon
+
+---------------------------------------------------------
+
+Q7. How do you create a new GPO?
+Answer:
+Open GPMC (gpmc.msc)
+↓
+Group Policy Objects
+↓
+Right-click
+↓
+New
+↓
+Provide a GPO name
+↓
+OK
+---------------------------------------------------------
+Q8. How do you apply a GPO to only one department (OU)?
+Answer:
+Right-click the required OU
+↓
+Link an Existing GPO
+OR
+Create a GPO in this domain, and Link it here Only objects in that OU receive the policy.
+
+---------------------------------------------------------
+Q9. Which command refreshes Group Policy immediately?
+Answer: gpupdate /force
+
+---------------------------------------------------------
+Q10. Which command shows applied Group Policies?
+Answer: gpresult /r or rsop.msc
+
+=========================================================
+END OF GROUP POLICY OBJECT (GPO)
+=========================================================

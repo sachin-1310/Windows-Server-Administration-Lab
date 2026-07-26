@@ -1,0 +1,434 @@
+=========================================================
+      FILE SERVER & ADVANCED SHARING - COMPLETE NOTES
+=========================================================
+
+1. WHAT IS A FILE SERVER?
+=========================================================
+Definition: A File Server is a Windows Server role that provides centralized storage for files and folders. Users can access
+shared resources over the network based on assigned permissions.
+
+Common Uses:
+- Centralized File Storage
+- Department Shared Folders
+- User Home Directories
+- Backup Storage
+- Document Sharing
+- Collaboration
+
+Advantages:
+✔ Centralized Management
+✔ Easy Backup
+✔ Secure Access Control
+✔ Data Sharing
+✔ High Availability
+✔ Easy Administration
+
+=========================================================
+2. SHARE PERMISSIONS
+=========================================================
+Definition: Share Permissions control access to shared folders when users access them over the network.
+
+Applies To: ✔ Network Access Only
+
+Permission Types:
+1. Read
+--------
+Users Can:
+- View files
+- Open files
+- Run applications
+- Read folder contents
+
+Cannot:
+- Modify files
+- Delete files
+- Create files
+
+---------------------------------------------------------
+2. Change
+Users Can:
+- Read files
+- Create files
+- Modify files
+- Rename files
+- Delete files
+
+Cannot:
+- Change permissions
+- Take ownership
+
+---------------------------------------------------------
+3. Full Control
+Users Can:
+- Read
+- Write
+- Modify
+- Delete
+- Change Permissions
+- Take Ownership
+
+=========================================================
+3. NTFS PERMISSIONS
+=========================================================
+Definition: NTFS Permissions control access to files and folders stored on NTFS volumes.
+
+Applies To:
+✔ Local Access
+✔ Network Access
+
+Permission Types:
+
+Read
+- Open files
+- View folder contents
+- Read attributes
+
+---------------------------------------------------------
+Write
+- Create files
+- Create folders
+- Modify existing data
+
+---------------------------------------------------------
+Read & Execute
+- Read files
+- Run programs
+
+---------------------------------------------------------
+Modify
+- Read
+- Write
+- Delete
+- Rename
+
+---------------------------------------------------------
+Full Control
+- Read
+- Write
+- Modify
+- Delete
+- Change Permissions
+- Take Ownership
+
+=========================================================
+4. SHARE vs NTFS PERMISSIONS
+=========================================================
+Example Share Permission
+
+Everyone
+↓
+Full Control
+↓
+NTFS Permission
+↓
+User
+↓
+Read
+↓
+Effective Permission
+↓
+Read
+Reason: The Most Restrictive Permission Wins.
+
+---------------------------------------------------------
+Example 2
+Share Permission
+↓
+Read
+↓
+NTFS Permission
+↓
+Modify
+↓
+Effective Permission
+↓
+Read
+
+=========================================================
+5. EFFECTIVE PERMISSION RULE
+=========================================================
+Network Access
+Effective Permission = Most Restrictive
+
+between
+Share Permission
+AND
+NTFS Permission
+
+Example:
+Share = Full Control
+NTFS = Read
+Result
+↓
+Read
+
+---------------------------------------------------------
+Local Login
+Only NTFS Permissions apply.
+Share Permissions are ignored.
+
+=========================================================
+6. BEST PRACTICE
+=========================================================
+Microsoft Recommendation:
+Share Permission
+↓
+Everyone
+↓
+Full Control
+
+NTFS Permission
+↓
+Control actual access.
+Reason: Managing permissions through NTFS is easier and more flexible.
+
+=========================================================
+7. ACCESS-BASED ENUMERATION (ABE)
+=========================================================
+
+Definition: Access-Based Enumeration (ABE) hides shared folders and files from users who do not have permission to access them.
+
+Without ACCESS-BASED ENUMERATION (ABE)
+
+Shared Folder
+↓
+HR
+Finance
+IT
+Sales
+User : Sachin (IT) Can See
+HR
+Finance
+IT
+Sales
+
+Even if you want access is denied. With ABE Enabled Sachin (IT)
+Can See
+✔ IT
+
+Cannot See
+✘ HR
+✘ Finance
+✘ Sales
+
+Advantages:
+✔ Improved Security
+✔ Cleaner User Experience
+✔ Prevents Information Disclosure
+✔ Users Only See What They Can Access
+
+=========================================================
+8. HOW TO ENABLE ACCESS-BASED ENUMERATION
+=========================================================
+
+Step 1
+Open
+↓
+Server Manager
+↓
+File and Storage Services
+↓
+Shares
+
+
+
+Step 2
+Right-click Shared Folder
+↓
+Properties
+
+
+Step 3
+Settings
+↓
+Enable
+
+Access-Based Enumeration
+↓
+Apply
+=========================================================
+9. VOLUME SHADOW COPY (VSS)
+=========================================================
+Definition: Volume Shadow Copy Service (VSS) creates point-in-time snapshots of files and folders so users can restore previous 
+versions without restoring an entire backup.
+
+Purpose:
+
+✔ Recover Deleted Files
+✔ Restore Modified Files
+✔ Restore Previous Versions
+✔ Reduce Restore Time
+
+=========================================================
+10. HOW VSS WORKS
+=========================================================
+Example
+09:00 AM Shadow Copy Created
+↓
+10:00 AM User Deletes
+↓
+11:00 AM Salary.xlsx
+↓
+Restore Previous Version
+↓
+Salary.xlsx Restored
+
+=========================================================
+11. HOW TO ENABLE SHADOW COPIES
+=========================================================
+Step 1
+
+Open
+This PC
+↓
+Right-click Drive
+
+Example
+D:
+↓
+Properties
+
+
+Step 2
+
+Shadow Copies
+↓
+Select Volume
+↓
+Enable
+
+Step 3
+
+Configure
+- Storage Space
+- Schedule
+- Maximum Size
+
+Step 4 Apply
+
+=========================================================
+12. RESTORE PREVIOUS VERSION
+=========================================================
+User Steps
+Right-click File
+↓
+Properties
+↓
+Previous Versions
+↓
+Select Version
+↓
+Restore OR Copy
+=========================================================
+13. DFS (DISTRIBUTED FILE SYSTEM)
+=========================================================
+Definition: Distributed File System (DFS) allows administrators to combine multiple shared folders from different servers into
+a single logical namespace.
+
+Example
+Without DFS
+\\Server1\HR
+\\Server2\Finance
+\\Server3\IT
+
+---------------------------------------------------------
+With DFS 
+\\Company\Shares
+├── HR
+├── Finance
+└── IT
+Advantages
+✔ Single Access Path
+✔ Easier Administration
+✔ Load Balancing (DFS-R)
+✔ High Availability
+
+=========================================================
+14. FILE SERVER RESOURCE MANAGER (FSRM)
+=========================================================
+Definition: FSRM is a Windows Server feature used to manage storage, quotas, file screening, and reporting.
+
+Features:
+✔ Disk Quotas
+✔ File Screening
+✔ Storage Reports
+✔ Email Notifications
+
+Example : Block Users from Saving
+.mp3
+.mp4
+.exe
+.iso
+
+=========================================================
+15. COMMON FILE SERVER COMMANDS
+=========================================================
+View Shared Folders net share
+---------------------------------------------------------
+View Existing Shares Get-SmbShare
+---------------------------------------------------------
+Create SMB Share New-SmbShare
+---------------------------------------------------------
+View Share Permissions Get-SmbShareAccess
+---------------------------------------------------------
+Map Network Drive net use
+---------------------------------------------------------
+View Previous Versions sysadmin list shadows
+
+=========================================================
+16. INTERVIEW QUESTIONS
+=========================================================
+Q1. What is the difference between Share Permission and NTFS Permission?
+
+Answer:
+Share Permission
+• Applies only over the network.
+• Read, Change, Full Control.
+
+NTFS Permission
+• Applies locally and over the network.
+• More granular permissions such as Read, Write, Modify, Full Control.
+
+---------------------------------------------------------
+Q2. Which permission is applied when both Share and NTFS permissions exist?
+Answer: The Most Restrictive Permission Wins.
+Example:
+Share = Full Control
+NTFS = Read
+Effective Permission = Read
+
+---------------------------------------------------------
+Q3. What is Access-Based Enumeration (ABE)?
+Answer: ABE hides files and folders from users who do not have Read permission, allowing users to see only the resources they are authorized to access.
+
+---------------------------------------------------------
+Q4. What is Volume Shadow Copy Service (VSS)?
+Answer: VSS creates point-in-time snapshots of files and folders, allowing users to restore previous versions without recovering from a full backup.
+
+---------------------------------------------------------
+Q5. What is the purpose of DFS?
+Answer: DFS provides a single namespace for shared folders across multiple file servers, making access easier and improving availability.
+
+---------------------------------------------------------
+Q6. What is File Server Resource Manager (FSRM)?
+Answer: FSRM is used to manage storage with quotas, file screening, storage reports, and notifications on Windows file servers.
+
+=========================================================
+17. REAL-WORLD SCENARIO
+=========================================================
+Requirement: Only the HR department should have Modify access to the "HR_Data" folder.
+
+Configuration:
+Share Permission: Everyone → Full Control
+NTFS Permission:
+HR Group → Modify
+IT Admins → Full Control
+Everyone → Remove
+
+Result:
+✔ HR users can create, edit, and delete files.
+✔ IT Admins have full administrative control.
+✔ Other users cannot access the folder.
+=========================================================
+END OF FILE SERVER & ADVANCED SHARING NOTES
+=========================================================

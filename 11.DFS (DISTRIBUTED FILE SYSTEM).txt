@@ -1,0 +1,392 @@
+=========================================================
+       DFS (DISTRIBUTED FILE SYSTEM) 
+=========================================================
+
+1. WHAT IS DFS?
+=========================================================
+
+DFS stands for: Distributed File System
+
+Definition: Distributed File System (DFS) is a Windows Server feature that allows administrators to organize shared folders from
+multiple file servers into a single logical namespace and replicate data between servers.
+
+DFS has two main components:
+1. DFS Namespace (DFS-N)
+2. DFS Replication (DFS-R)
+
+Purpose:
+✔ Centralized File Access
+✔ High Availability
+✔ Load Balancing
+✔ Disaster Recovery
+✔ Simplified Administration
+✔ Efficient File Replication
+
+=========================================================
+2. DFS COMPONENTS
+=========================================================
+1. DFS Namespace (DFS-N) Provides a single logical path for shared folders.
+
+---------------------------------------------------------
+2. DFS Replication (DFS-R) Replicates files between multiple servers.
+
+=========================================================
+3. DFS NAMESPACE (DFS-N)
+=========================================================
+Definition: DFS Namespace creates a single logical namespace that combines shared folders located on different file servers.
+Without DFS
+Users access:
+\\Server1\HR
+\\Server2\Finance
+\\Server3\IT
+
+Users must remember different server names.
+
+---------------------------------------------------------
+With DFS Namespace
+Users access: \\domain.com\Shares
+
+Inside the namespace:
+\\domain.com\Shares\HR
+\\domain.com\Shares\Finance
+\\domain.com\Shares\IT
+Users only remember one path.
+
+=========================================================
+4. TYPES OF DFS NAMESPACE
+=========================================================
+A. Domain-Based Namespace
+---------------------------------------------------------
+Stored In:Active Directory
+Example:\\company.local\Shares
+
+Features:
+✔ Highly Available
+✔ Supports Multiple Namespace Servers
+✔ AD Integrated
+✔ Fault Tolerant
+✔ Recommended for Enterprises
+
+---------------------------------------------------------
+B. Standalone Namespace
+---------------------------------------------------------
+Stored On: Single Server
+
+Example: \\Server01\Shares
+
+Features:
+✔ No Active Directory Required
+✔ Single Namespace Server
+✔ Simple Configuration
+✔ Suitable for Small Environments
+
+=========================================================
+5. HOW DFS NAMESPACE WORKS
+=========================================================
+Example
+User
+↓
+\\company.local\Shares
+
+↓
+Namespace Server
+↓
+HR Share
+↓
+Server01
+↓
+Finance Share
+↓
+Server02
+↓
+IT Share
+↓
+Server03
+
+Users never need to know where the actual data resides.
+
+=========================================================
+6. HOW TO CREATE A DFS NAMESPACE
+=========================================================
+
+Step 1 Open Server Manager
+↓
+Add Roles and Features
+↓
+Install
+↓
+DFS Namespaces
+↓
+Step 2
+↓
+Open
+↓
+DFS Management Command: dfsmgmt.msc
+↓
+Step 3
+↓
+Right-click
+↓
+Namespaces
+↓
+New Namespace
+↓
+Step 4
+Select Namespace Server
+↓
+Example
+↓
+Server01
+↓
+Step 5 Enter Namespace Name
+↓
+Example
+↓
+Shares
+↓
+Namespace Path \\company.local\Shares
+↓
+Step 6 Add Shared Folders
+Example
+HR
+↓
+Finance
+↓
+IT
+↓
+Done.
+
+=========================================================
+7. DFS REPLICATION (DFS-R)
+=========================================================
+Definition: DFS Replication synchronizes folders between multiple Windows Servers.
+Unlike traditional file copy, DFS-R replicates only the changed portions of files.
+
+=========================================================
+8. HOW DFS-R WORKS
+=========================================================
+Example
+Server01
+↓
+HR Folder
+↓
+User edits Salary.xlsx
+↓
+DFS-R detects change
+↓
+Only changed blocks are transferred
+↓
+Server02 Updated
+↓
+Server03 Updated
+
+=========================================================
+9. REMOTE DIFFERENTIAL COMPRESSION (RDC)
+=========================================================
+Definition: Remote Differential Compression (RDC) transfers only the changed portions (blocks) of a file instead of copying the
+entire file.
+Example
+
+Original File 500 MB
+User Changes 10 MB
+
+Without RDC 500 MB transferred
+With RDC Only 10 MB transferred
+
+Advantages
+✔ Saves Bandwidth
+✔ Faster Replication
+✔ Ideal for WAN Links
+
+=========================================================
+10. DFS REPLICATION TOPOLOGIES
+=========================================================
+A. Full Mesh : Every server replicates with every other server.
+Example : Server1 ↔ Server2 ↔ Server3 ↔ Server4
+
+Advantages
+✔ Fast Replication
+✔ High Availability
+
+Disadvantages ✘ More Network Traffic
+
+---------------------------------------------------------
+B. Hub and Spoke
+One central server replicates with branch servers.
+
+Example
+             Hub
+   ┌───────┼────────┐
+
+Branch1  Branch2     Branch3
+
+Advantages
+✔ Lower Bandwidth
+✔ Easier Management
+✔ Ideal for Branch Offices
+
+=========================================================
+11. MULTI-MASTER REPLICATION
+=========================================================
+Definition: Every DFS-R server can accept file changes and replicate
+those changes to all other members.
+
+Example
+Server01
+↓
+User edits file
+↓
+Server02 Updated
+↓
+Server03 Updated
+↓
+Server04 Updated
+
+Features
+✔ Any Server Can Accept Changes
+✔ Automatic Synchronization
+✔ No Primary Server Required
+
+=========================================================
+12. DFS-R REQUIREMENTS
+=========================================================
+✔ NTFS Volume
+✔ Active Directory
+✔ DFS Replication Role Installed
+✔ Proper DNS Resolution
+✔ Network Connectivity
+✔ Firewall Ports Open
+
+=========================================================
+13. DFS-R STAGES
+=========================================================
+1. Detect Change
+↓
+2. Compress Changed Blocks
+↓
+3. Replicate
+↓
+4. Verify
+↓
+5. Synchronize
+
+=========================================================
+14. BENEFITS OF DFS
+========================================================
+✔ Centralized Access
+✔ High Availability
+✔ Automatic Replication
+✔ WAN Optimization
+✔ Reduced Bandwidth Usage
+✔ Fault Tolerance
+✔ Easier File Management
+✔ Disaster Recovery
+
+=========================================================
+15. COMMON DFS COMMANDS
+=========================================================
+Open DFS Management dfsmgmt.msc
+
+---------------------------------------------------------
+PowerShell
+View DFS Namespaces Get-DfsnRoot
+
+---------------------------------------------------------
+View Namespace Folders :Get-DfsnFolder
+
+---------------------------------------------------------
+View Replication Groups:Get-DfsReplicationGroup
+
+---------------------------------------------------------
+View Replicated Folders : Get-DfsReplicatedFolder
+
+=========================================================
+16. INTERVIEW QUESTIONS
+=========================================================
+Q1. What is DFS?
+Answer: Distributed File System (DFS) is a Windows Server feature that provides a unified namespace
+for shared folders and supports replication between file servers.
+
+---------------------------------------------------------
+Q2. What are the two components of DFS?
+
+Answer:
+1. DFS Namespace (DFS-N)
+2. DFS Replication (DFS-R)
+
+---------------------------------------------------------
+Q3. What is DFS Namespace?
+Answer: DFS Namespace combines shared folders from multiple servers
+into a single logical path, such as: \\company.local\Shares
+
+---------------------------------------------------------
+Q4. What is DFS Replication?
+Answer: DFS Replication synchronizes folders between multiple servers using Multi-Master Replication.
+
+---------------------------------------------------------
+Q5. What is RDC?
+Answer: Remote Differential Compression (RDC) transfers only the changed portions of a file instead of the entire file,
+saving bandwidth and improving replication efficiency.
+
+---------------------------------------------------------
+Q6. What is the difference between DFS-N and DFS-R?
+Answer:
+DFS-N
+• Provides a unified namespace.
+• Organizes shared folders.
+• Does not replicate data.
+
+DFS-R
+• Replicates files and folders.
+• Uses Multi-Master Replication.
+• Uses RDC for efficient synchronization.
+
+---------------------------------------------------------
+Q7. What is the difference between Domain-Based Namespace
+and Standalone Namespace?
+
+Answer:
+Domain-Based Namespace
+• Stored in Active Directory.
+• Highly available.
+• Supports multiple namespace servers.
+• Recommended for enterprise environments.
+
+Standalone Namespace
+• Stored on a single server.
+• Does not require Active Directory.
+• No built-in redundancy.
+• Best for small environments.
+---------------------------------------------------------
+Q8. Which replication model does DFS-R use?
+Answer: Multi-Master Replication. Any member server can accept changes and replicate them to the other members.
+
+=========================================================
+17. REAL-WORLD SCENARIO
+=========================================================
+Company Environment:
+
+Head Office: Server01
+Branch Office Mumbai: Server02
+Branch Office Delhi: Server03
+
+DFS Namespace: \\company.local\Shares
+Folders:
+HR
+Finance
+IT
+Projects
+
+DFS Replication: Server01 ↔ Server02 ↔ Server03
+When an employee updates "Projects\Design.docx" on Server02, DFS-R detects the change, uses Remote Differential
+Compression (RDC) to transfer only the modified data, andautomatically synchronizes the file to Server01 and Server03.
+
+Result:
+✔ Single access path for all users.
+✔ Automatic file synchronization.
+✔ Reduced WAN bandwidth usage.
+✔ High availability and centralized management.
+
+=========================================================
+END OF DFS (DISTRIBUTED FILE SYSTEM) NOTES
+=========================================================

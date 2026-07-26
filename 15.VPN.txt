@@ -1,0 +1,375 @@
+
+=========================================================
+      VIRTUAL PRIVATE NETWORK (VPN) 
+=========================================================
+1. WHAT IS VPN?
+=========================================================
+VPN stands for: Virtual Private Network
+Definition: A Virtual Private Network (VPN) creates an encrypted tunnel between a remote client and a private network over the
+public Internet. It allows users to securely access company resources as if they were physically connected to the officenetwork.
+
+Purpose:
+✔ Secure Remote Access
+✔ Data Encryption
+✔ Protect Sensitive Information
+✔ Secure Internet Communication
+✔ Work From Home (WFH)
+✔ Site-to-Site Connectivity
+
+=========================================================
+2. HOW VPN WORKS
+=========================================================
+Without VPN
+   │
+Laptop
+   │
+Public Internet
+   │
+Company Server
+   │
+Data travels without an encrypted tunnel.
+
+---------------------------------------------------------
+With VPN
+
+Laptop
+↓
+Encrypted VPN Tunnel
+↓
+Public Internet
+↓
+VPN Server (RRAS)
+↓
+Internal Network
+↓
+File Server
+↓
+Application Server
+↓
+Domain Controller Data is encrypted while traveling across the Internet.
+=========================================================
+3. TYPES OF VPN
+=========================================================
+A. Remote Access VPN
+---------------------------------------------------------
+Purpose: Allows individual users to securely connect to the corporate network from remote locations.
+Example: Employee working from home connects to the office VPN.
+
+Common Uses:
+✔ Work From Home
+✔ Remote IT Administration
+✔ Traveling Employees
+
+=========================================================
+B. Site-to-Site VPN
+=========================================================
+Purpose: Connects two or more office networks securely over the Internet.
+
+Example:
+Head Office
+↓
+Internet (VPN Tunnel)
+↓
+Branch Office Users at both sites can communicate securely.
+
+Common Uses:
+✔ Multi-Branch Organizations
+✔ Business Connectivity
+
+=========================================================
+4. VPN PROTOCOLS
+========================================================
+A. PPTP (Point-to-Point Tunneling Protocol)
+---------------------------------------------------------
+Port: TCP 1723
+Encryption: MPPE (Microsoft Point-to-Point Encryption)
+Security: Low (Legacy)
+
+Advantages:
+✔ Easy to Configure
+✔ Fast
+
+Disadvantages:
+✘ Weak Encryption
+✘ Vulnerable to Attacks
+✘ Not Recommended for Production
+Use Case: Legacy Systems Only
+=========================================================
+B. L2TP/IPsec
+=========================================================
+Full Form:
+Layer 2 Tunneling Protocol
++
+Internet Protocol Security
+
+Ports:
+UDP 500
+UDP 4500
+UDP 1701
+
+Authentication:
+✔ Pre-Shared Key (PSK)
+✔ Digital Certificate
+
+Advantages:
+✔ Strong Encryption
+✔ Widely Supported
+✔ Secure Authentication
+
+Disadvantages:
+✘ Slightly Slower Due to Double Encapsulation
+Use Case: Business VPN Connections
+
+=========================================================
+C. SSTP (Secure Socket Tunneling Protocol)
+=========================================================
+Port: TCP 443
+Encryption: SSL/TLS
+
+Advantages:
+✔ Uses HTTPS
+✔ Easily Passes Firewalls
+✔ Strong Security
+✔ Works Behind Proxy Servers
+
+Disadvantages:
+✘ Mostly Windows-Based
+Use Case: Corporate Remote Access
+
+=========================================================
+D. IKEv2/IPsec
+=========================================================
+Full Form: Internet Key Exchange Version 2
+
+Port:
+UDP 500
+UDP 4500
+
+Features:
+✔ MOBIKE Support
+✔ Fast Reconnection
+✔ Excellent Stability
+✔ Strong Encryption
+
+What is MOBIKE?
+MOBIKE (Mobility and Multihoming Protocol) allows a VPN connection to remain active even if the client's network
+changes (for example, switching from Wi-Fi to mobile data).
+
+Advantages:
+✔ Very Fast
+✔ Stable
+✔ Ideal for Mobile Devices
+✔ Secure
+
+Use Case:
+Mobile Users
+Smartphones
+Laptops
+
+=========================================================
+5. VPN SERVER ROLE (RRAS)
+=========================================================
+RRAS stands for: Routing and Remote Access Service
+Definition: RRAS is a Windows Server role that enables VPN, routing, and Network Address Translation (NAT) services.
+
+Functions:
+✔ VPN Server
+✔ Routing
+✔ NAT
+✔ LAN Routing
+✔ Remote Access
+✔ Dial-Up Access (Legacy)
+
+=========================================================
+6. HOW TO INSTALL RRAS
+=========================================================
+Server Manager
+↓
+Add Roles and Features
+↓
+Remote Access
+↓
+Select Role Services
+✔ DirectAccess and VPN (RAS)
+✔ Routing
+Click Install
+
+=========================================================
+7. CONFIGURE VPN SERVER
+=========================================================
+Windows + r
+↓
+rrasmgmt.msc (Routing and Remote Access)
+↓
+Right-click Server
+↓
+Configure and Enable Routing and Remote Access
+↓
+Virtual Private Network (VPN)
+↓
+Select Network Interface (Connected to the Internet)
+↓
+Configure
+↓
+IP Address Assignment
+↓
+DHCP
+↓
+Static Address Pool
+↓
+Configure Authentication
+↓
+Windows Authentication
+↓
+RADIUS Server
+↓
+Start RRAS Service
+↓
+VPN Server Ready
+
+=========================================================
+8. VPN AUTHENTICATION METHODS
+=========================================================
+✔ Username & Password
+✔ Active Directory Authentication
+✔ RADIUS (NPS)
+✔ Certificates
+✔ Multi-Factor Authentication (MFA)
+
+=========================================================
+9. VPN PORTS
+=========================================================
+PPTP TCP 1723
+
+---------------------------------------------------------
+L2TP UDP 1701
+
+---------------------------------------------------------
+IPsec UDP 500 ,UDP 4500
+
+---------------------------------------------------------
+SSTP TCP 443
+
+---------------------------------------------------------
+IKEv2 UDP 500  ,UDP 4500
+
+=========================================================
+10. VPN SECURITY BEST PRACTICES
+=========================================================
+✔ Use Strong Passwords
+✔ Enable MFA
+✔ Use Certificates Instead of PSKs Where Possible
+✔ Disable PPTP
+✔ Use SSTP or IKEv2
+✔ Enable Firewall Rules
+✔ Monitor VPN Logs
+✔ Keep RRAS Updated
+
+=========================================================
+11. COMMON VPN COMMANDS
+=========================================================
+Open RRAS rrasmgmt.msc
+
+---------------------------------------------------------
+View Routing Table route print
+
+---------------------------------------------------------
+Check Active Connections netstat -ano
+
+=========================================================
+12. INTERVIEW QUESTIONS
+=========================================================
+Q1. What is a VPN?
+Answer: A VPN (Virtual Private Network) creates an encrypted tunnel between a remote client and a private network over the
+Internet, allowing secure access to internal resources.
+
+---------------------------------------------------------
+Q2. What is the purpose of VPN?
+Answer:
+- Secure Remote Access
+- Data Encryption
+- Access Internal Resources
+- Protect Sensitive Data
+
+---------------------------------------------------------
+Q3. Which Windows Server role provides VPN services?
+Answer: Routing and Remote Access Service (RRAS).
+
+---------------------------------------------------------
+Q4. Which VPN protocol is considered insecure?
+Answer: PPTP, because it uses outdated encryption and has known security vulnerabilities.
+
+---------------------------------------------------------
+Q5. Which VPN protocol uses TCP port 443?
+Answer: SSTP (Secure Socket Tunneling Protocol).
+
+---------------------------------------------------------
+Q6. Which VPN protocol supports MOBIKE?
+Answer: IKEv2/IPsec. MOBIKE allows VPN sessions to survive network changes
+without reconnecting.
+
+---------------------------------------------------------
+Q7. Which VPN protocol is best for mobile devices?
+Answer: IKEv2/IPsec because it offers fast reconnection, excellent stability, and strong security.
+
+---------------------------------------------------------
+Q8. Which VPN protocol is best when users are behind strict firewalls?
+Answer: SSTP because it uses HTTPS over TCP port 443, which is commonly allowed through firewalls and proxy servers.
+
+---------------------------------------------------------
+Q9. What is the difference between Remote Access VPN and Site-to-Site VPN?
+Answer: Remote Access VPN: Connects individual remote users to the corporate network.
+	Site-to Site VPN: Connects two or more office networks securely over the Internet.
+
+=========================================================
+13. PROTOCOL COMPARISON
+=========================================================
+Protocol : PPTP
+Port : TCP 1723
+Encryption : Weak (MPPE)
+Security : Low
+Recommended : No
+---------------------------------------------------------
+Protocol : L2TP/IPsec
+Ports : UDP 1701, 500, 4500
+Encryption : IPsec
+Security : High
+Recommended : Yes
+---------------------------------------------------------
+Protocol : SSTP
+Port : TCP 443
+Encryption : SSL/TLS
+Security : High
+Recommended : Yes
+---------------------------------------------------------
+Protocol : IKEv2/IPsec
+Ports : UDP 500, 4500
+Encryption : IPsec
+Security : Very High
+Recommended : Yes
+Special Feature : MOBIKE (Fast Reconnection)
+
+=========================================================
+14. REAL-WORLD SCENARIO
+=========================================================
+Company Environment:
+Head Office: Windows Server 2022 with RRAS configured as a VPN server. Employees work remotely from home.
+Workflow:
+1. Employee connects to the Internet.
+2. Employee starts the VPN client.
+3. VPN client establishes an encrypted SSTP or IKEv2 tunnel to the RRAS server.
+4. The RRAS server authenticates the user against Active Directory.
+5. After successful authentication, the employee securely accesses internal resources such as:
+   - File Server
+   - Active Directory
+   - SQL Server
+   - ERP Application
+
+Result:
+✔ Secure encrypted communication.
+✔ Remote users work as if connected to the office LAN.
+✔ Company data remains protected over the public Internet.
+
+=========================================================
+END OF VIRTUAL PRIVATE NETWORK (VPN) NOTES
+=========================================================

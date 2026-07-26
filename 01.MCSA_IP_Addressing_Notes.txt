@@ -1,0 +1,78 @@
+IP ADDRESSING EXPLAINED (MCSA / Windows Server Notes)
+
+1.  What is an IP Address? An IP (Internet Protocol) Address is a
+    logical address assigned to every device on a network. It allows
+    devices to identify and communicate with each other.
+
+Versions: - IPv4: 32-bit - IPv6: 128-bit
+
+2.  IPv4 Address Structure
+
+-   32-bit logical address
+-   4 octets (8 bits each)
+-   Dotted-decimal notation Example: 192.168.1.10
+
+Each octet ranges from 0–255.
+
+An IPv4 address has: - Network ID: Identifies the network/subnet - Host
+ID: Identifies the device
+
+3.  Subnet Mask Determines which part of an IP address is the Network ID
+    and which is the Host ID.
+
+Example: IP Address : 192.168.1.100 Subnet Mask: 255.255.255.0 Network
+ID : 192.168.1.0 Host ID : 100
+
+Common CIDR: 255.0.0.0 = /8 255.255.0.0 = /16 255.255.255.0 = /24
+255.255.255.128 = /25 255.255.255.192 = /26 255.255.255.224 = /27
+255.255.255.240 = /28 255.255.255.248 = /29 255.255.255.252 = /30
+
+4.  IPv4 Classes (Classful Addressing) Class A: 1.0.0.0 –
+    126.255.255.255 | Mask 255.0.0.0 (/8) Class B: 128.0.0.0 –
+    191.255.255.255 | Mask 255.255.0.0 (/16) Class C: 192.0.0.0 –
+    223.255.255.255 | Mask 255.255.255.0 (/24) Class D: 224.0.0.0 –
+    239.255.255.255 | Multicast Class E: 240.0.0.0 – 255.255.255.255 |
+    Experimental
+
+Note: Modern networks use CIDR instead of classful addressing.
+
+5.  Private IP Ranges (RFC 1918) 10.0.0.0 – 10.255.255.255 172.16.0.0 –
+    172.31.255.255 192.168.0.0 – 192.168.255.255
+
+Private IPs require NAT to access the Internet.
+
+6.  Public IP Address Assigned by an ISP, globally unique and Internet
+    routable.
+
+7.  Special IPv4 Addresses Loopback: 127.0.0.1 (localhost) Test: ping
+    127.0.0.1
+
+APIPA: 169.254.0.1 – 169.254.255.254 Assigned automatically by Windows
+when DHCP is unavailable.
+
+Network Address: Example: 192.168.1.0/24 Cannot be assigned to a host.
+
+Broadcast Address: Example: 192.168.1.255 Cannot be assigned to a host.
+
+Default Gateway: Router IP used to communicate with other networks.
+Example: PC: 192.168.1.100 Gateway: 192.168.1.1
+
+8.  Windows Commands ipconfig ipconfig /all ipconfig /release ipconfig
+    /renew ipconfig /flushdns ipconfig /displaydns ping 192.168.1.1
+    route print tracert google.com arp -a netstat -an
+
+Interview Questions
+
+1. What is an IP address? A logical address used to
+   identify a device on a network.
+
+2. Difference between Public and Private IP? Public: Internet routable.
+    Private: Internal use only; requires NAT.
+
+3. What is APIPA? Automatic address (169.254.0.1–169.254.255.254)
+    assigned when DHCP is unavailable.
+
+4. What is the Loopback Address? 127.0.0.1 (localhost).
+
+5. What is the purpose of a subnet mask? To separate the Network ID
+    from the Host ID.

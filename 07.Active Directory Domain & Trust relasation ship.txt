@@ -1,0 +1,336 @@
+=========================================================
+         ACTIVE DIRECTORY TRUST RELATIONSHIPS
+=========================================================
+
+1. WHAT IS A TRUST?
+---------------------------------------------------------
+
+Definition: A Trust Relationship is a secure authentication link between two Active Directory domains or forests that allows users
+from one domain to access resources in another domain.
+Purpose:
+- Share resources between domains.
+- Allow cross-domain authentication.
+- Simplify administration.
+- Support mergers and acquisitions.
+- Enable resource sharing across forests.
+
+=========================================================
+2. TRUST CHARACTERISTICS
+=========================================================
+
+A. DIRECTION :-Direction determines which domain trusts the other.
+---------------------------------------------------------
+One-Way Trust
+Definition: Only one domain trusts the other.
+Example: Domain A  --------->  Domain B
+
+Meaning:
+- Domain A (Trusting Domain) trusts Domain B.
+- Users from Domain B can access resources in Domain A.
+- Users from Domain A cannot access resources in Domain B
+  unless another trust exists.
+
+---------------------------------------------------------
+Two-Way Trust
+Definition: Both domains trust each other.
+Example: Domain A  <-------->  Domain B
+Meaning:
+- Users in Domain A can access resources in Domain B.
+- Users in Domain B can access resources in Domain A.
+- Authentication works in both directions.
+
+=========================================================
+B. TRANSITIVITY
+=========================================================
+Transitive Trust
+Definition: Trust automatically extends to other trusted domains.
+Example: Domain A <----> Domain B <----> Domain C
+Because the trust is transitive: Domain A automatically trusts Domain C.
+
+Advantages:
+- Automatic trust extension.
+- Less administrative effort.
+- Default for Parent-Child and Tree Root trusts.
+---------------------------------------------------------
+Non-Transitive Trust
+Definition: Trust exists only between the two specified domains.
+
+Example:
+Domain A <----> Domain B
+Domain A does NOT trust Domain C automatically.
+
+Characteristics:
+- Limited trust.
+- Manual configuration required.
+- More secure for isolated environments.
+
+=========================================================
+3. TYPES OF ACTIVE DIRECTORY TRUSTS
+=========================================================
+
+1. Parent-Child Trust
+2. Tree Root Trust
+3. Shortcut Trust
+4. External Trust
+5. Forest Trust
+6. Realm Trust
+A Trust is a relationship between two domains or forests
+that allows users in one domain to access resources in
+another domain.
+
+There are six main trust types in Active Directory:
+
+1. Parent-Child Trust
+2. Tree Root Trust
+3. Shortcut Trust
+4. External Trust
+5. Forest Trust
+6. Realm Trust
+
+=========================================================
+1. PARENT-CHILD TRUST
+=========================================================
+
+Definition:
+A Parent-Child Trust is automatically created whenever a
+new child domain is added under an existing parent domain.
+
+Trust Type: Automatic
+Direction: Two-Way
+Transitivity: Transitive
+Configuration: Created Automatically
+
+Example:
+
+Parent Domain
+company.com
+      │
+      │
+      ├─────────────┐
+      │             │
+uk.company.com   india.company.com
+
+Trust Relationship:
+
+company.com  <-------->  uk.company.com
+
+company.com  <-------->  india.company.com
+
+Features:
+✔ Automatic Trust
+✔ Two-Way Authentication
+✔ Transitive
+✔ Uses Kerberos Authentication
+✔ Same Active Directory Forest
+
+Advantages:
+- No manual trust creation.
+- Simplifies administration.
+- Users can access resources across parent and child domains
+  if permissions are granted.
+
+Interview Question:
+Q. When is a Parent-Child Trust created?
+Answer: Automatically when a child domain is created.
+
+=========================================================
+2. TREE ROOT TRUST
+=========================================================
+
+Definition: A Tree Root Trust is automatically created when a new
+domain tree is added to an existing Active Directory forest.
+
+Trust Type: Automatic
+
+Direction: Two-Way
+Transitivity: Transitive
+Configuration: Created Automatically
+
+Example: Forest: company.com
+	 Another Tree : school.com
+
+Trust company.com <--------> school.com
+
+Features:
+✔ Different DNS Namespace
+✔ Same Forest
+✔ Automatic
+✔ Two-Way
+✔ Transitive
+
+Advantages:
+- Supports multiple DNS namespaces.
+- Allows centralized administration.
+- Users can access resources across trees.
+
+Interview Question:
+Q. When is a Tree Root Trust created?
+Answer: Automatically when a new domain tree is added to the existing forest.
+=========================================================
+3. SHORTCUT TRUST
+=========================================================
+
+Definition: A Shortcut Trust is manually created to reduce the authentication path between two domains in the same forest.
+Purpose: Improve authentication performance.
+Trust Type: Manual
+Direction: One-Way or Two-Way
+Transitivity: Transitive
+
+Example:
+company.com
+│
+├── india.company.com
+│
+└── usa.company.com
+
+Normally Authentication Path:
+
+india.company.com
+        ↓
+company.com
+        ↓
+usa.company.com
+
+With Shortcut Trust:
+
+india.company.com <-------> usa.company.com
+
+Authentication becomes faster.
+
+Advantages:
+✔ Faster Authentication
+✔ Reduced Logon Time
+✔ Less Network Traffic
+✔ Better Performance
+
+When Used:Large forests with many domains.
+
+Interview Question:
+Q. Why do we create a Shortcut Trust?
+Answer: To reduce authentication time between two domains within the same forest.
+
+=========================================================
+4. EXTERNAL TRUST
+=========================================================
+
+Definition: An External Trust connects one Active Directory domain to another domain outside its forest.
+
+Trust Type: Manual
+Direction: One-Way or Two-Way
+Transitivity: Non-Transitive
+
+Example: Forest A company.com
+	 Forest B school.com
+
+company.com <-------> school.com
+
+Only these two domains trust each other. Child domains are NOT included.
+
+Features:
+✔ Manual
+✔ Non-Transitive
+✔ Used for legacy environments
+✔ Connects separate domains
+
+When Used:
+- Separate organizations
+- Legacy Windows NT domains
+- Limited resource sharing
+
+Advantages:
+- More secure
+- Limited trust scope
+- Easier to control access
+
+Interview Question:
+Q. Is an External Trust transitive?
+
+Answer: No. External Trust is Non-Transitive.
+
+=========================================================
+5. FOREST TRUST
+=========================================================
+
+Definition: A Forest Trust connects two separate Active Directory forests.
+Trust Type: Manual
+Direction: One-Way or Two-Way
+Transitivity: Transitive Transitive (between the two forests)
+
+Example: Forest A companyA.com <--------> Forest B companyB.com
+All domains in Forest A can trust all domains in Forest B
+(subject to permissions).
+
+Common Uses:
+- Company Merger
+- Company Acquisition
+- Business Partnership
+
+Features:
+✔ Cross-Forest Authentication
+✔ Supports Kerberos
+✔ Centralized Resource Sharing
+✔ Enterprise Collaboration
+
+Advantages:
+- Simplifies administration.
+- Resource sharing between forests.
+- Supports enterprise environments.
+=========================================================
+4. FOREST TRUST
+=========================================================
+
+Definition: A Forest Trust connects two separate Active Directory forests, allowing users to access resources across both forests.
+Common Scenario:
+- Company mergers
+- Company acquisitions
+- Business partnerships
+- Shared enterprise resources
+
+Example:
+Forest 1 companyA.com
+Forest 2 companyB.com
+
+=========================================================
+8. INTERVIEW QUESTIONS
+=========================================================
+
+Q1. What is an Active Directory Trust?
+Answer: An Active Directory Trust is a secure authentication relationship between two domains or forests that allows
+users to access resources across them.
+
+---------------------------------------------------------
+Q2. What are the two trust directions?
+Answer:- One-Way Trust - Two-Way Trust
+
+---------------------------------------------------------
+Q3. What is a One-Way Trust?
+Answer: In a One-Way Trust, one domain or forest trusts another. Users from the trusted domain can access resources in the
+trusting domain if permissions are granted.
+
+---------------------------------------------------------
+Q4. What is a Two-Way Trust?
+Answer: A Two-Way Trust allows both domains or forests to trust each other, enabling bidirectional authentication and resource access.
+
+---------------------------------------------------------
+Q5. What is a Transitive Trust?
+Answer: A Transitive Trust automatically extends trust to other trusted domains within the same forest.
+
+---------------------------------------------------------
+Q6. What is a Non-Transitive Trust?
+Answer: A Non-Transitive Trust is limited to the two specified domains and does not automatically extend to other domains.
+
+---------------------------------------------------------
+Q7. What is a Forest Trust?
+Answer: A Forest Trust connects two separate Active Directory forests, allowing users in each forest to authenticate and access resources in the other (subject to permissions).
+---------------------------------------------------------
+
+Q8. When is a Forest Trust commonly used?
+Answer:
+- Company Mergers
+- Company Acquisitions
+- Business Partnerships
+- Enterprise Resource Sharing
+
+=========================================================
+END OF ACTIVE DIRECTORY TRUST RELATIONSHIPS
+=========================================================

@@ -1,0 +1,70 @@
+The slide is explaining **partitioning schemes** used to organize a hard disk before storing data.
+
+### What is a partitioning scheme?
+
+A **partitioning scheme** is a method of dividing a physical hard drive into one or more **partitions** (logical sections). Each partition can hold a file system and store data independently.
+
+The slide states:
+
+* It allows hard disks to be divided into partitions.
+* There are **two main partitioning schemes**:
+
+  1. **MBR (Master Boot Record)**
+  2. **GPT (GUID Partition Table)**
+
+### 1. MBR (Master Boot Record)
+
+* Older partitioning standard.
+* Supports disks up to **2 TB**.
+* Allows a maximum of **4 primary partitions** (or 3 primary + 1 extended partition).
+* Compatible with older BIOS systems.
+* Stores partition information in the first sector of the disk.
+
+**Advantages:**
+
+* Works with older operating systems.
+* Wide compatibility.
+
+**Disadvantages:**
+
+* 2 TB disk size limit.
+* Limited number of partitions.
+* If the MBR is damaged, the disk may become inaccessible.
+
+### 2. GPT (GUID Partition Table)
+
+* Modern partitioning standard.
+* Uses **GUID (Globally Unique Identifier)** to identify partitions.
+* Supports disks larger than **2 TB** (up to very large capacities).
+* Can create **128 partitions** on Windows without needing extended partitions.
+* Designed for **UEFI** firmware.
+* Stores multiple copies of partition information, making it more reliable.
+
+**Advantages:**
+
+* Supports very large disks.
+* More partitions.
+* Better reliability due to backup partition tables.
+* Improved data integrity.
+
+**Disadvantages:**
+
+* Older BIOS-based systems may not boot from GPT disks.
+
+### MBR vs GPT
+
+| Feature            | MBR                    | GPT                    |
+| ------------------ | ---------------------- | ---------------------- |
+| Full Form          | Master Boot Record     | GUID Partition Table   |
+| Maximum Disk Size  | 2 TB                   | More than 2 TB         |
+| Maximum Partitions | 4 primary              | 128 (Windows)          |
+| Firmware           | BIOS                   | UEFI                   |
+| Reliability        | Single partition table | Multiple backup tables |
+| Recommended        | Older computers        | Modern computers       |
+
+### Which should you use?
+
+* **Choose MBR** if you're using an older computer with **BIOS** or need compatibility with older operating systems.
+* **Choose GPT** for modern systems with **UEFI**, larger drives, and better reliability.
+
+In current Windows installations (Windows 10/11), **GPT is the recommended partitioning scheme** unless you specifically need legacy BIOS compatibility.

@@ -1,0 +1,554 @@
+=========================================================
+       WINDOWS SERVER UPDATE SERVICES (WSUS)
+=========================================================
+1. WHAT IS WSUS?
+=========================================================
+
+WSUS stands for: Windows Server Update Services
+
+Definition: Windows Server Update Services (WSUS) is a Microsoft server role that enables administrators to centrally manage,
+download, test, approve, and distribute Microsoft updates to computers within an organization.
+Instead of every computer downloading updates directly from Microsoft, clients download approved updates from the WSUS server.
+
+Benefits:
+✔ Centralized Patch Management
+✔ Saves Internet Bandwidth
+✔ Administrator Control
+✔ Patch Testing Before Deployment
+✔ Security Compliance
+✔ Reporting and Monitoring
+
+=========================================================
+2. WHY USE WSUS?
+=========================================================
+Every client downloads updates separately from Microsoft. Without WSUS
+Client 1 --------\
+Client 2 ---------\
+Client 3 -----------> Microsoft Update
+Client 4 ---------/
+Client 5 --------/
+
+Disadvantages:
+✘ High Internet Usage
+✘ No Central Control
+✘ Different Patch Levels
+✘ Difficult Administration
+
+---------------------------------------------------------
+
+With WSUS
+Microsoft Update
+↓
+WSUS Server
+↓
+Clients
+Client1
+Client2
+Client3
+Client4
+Client5
+
+Advantages
+
+✔ One Download
+✔ Centralized Management
+✔ Controlled Deployment
+✔ Consistent Patch Levels
+
+=========================================================
+3. WSUS ARCHITECTURE
+=========================================================
+
+Microsoft Update
+↓
+Internet
+↓
+WSUS Server
+↓
+Active Directory
+↓
+Client Computers
+↓
+Windows Updates Installed
+
+=========================================================
+4. WSUS DATABASE OPTIONS
+=========================================================
+A. Windows Internal Database (WID)
+
+Default Database
+Features
+✔ Free
+✔ Easy Installation
+✔ No SQL License Required
+✔ Suitable for Small & Medium Environments
+Recommended : Up to approximately 1,500 clients (Microsoft recommendation varies by environment and hardware).
+
+---------------------------------------------------------
+B. Microsoft SQL Server
+---------------------------------------------------------
+Features
+✔ Better Performance
+✔ High Availability
+✔ Large Environment Support
+✔ Enterprise Reporting
+
+Recommended
+Large Enterprises
+Thousands of Client Systems
+=========================================================
+5. WSUS CONTENT LOCATION
+=========================================================
+
+Default Folder C:\WSUS
+Common Structure C:\WSUS\WsusContent
+
+Stores:
+✔ Update Files
+✔ Drivers
+✔ Feature Updates
+✔ Security Updates
+
+=========================================================
+6. WSUS INSTALLATION
+=========================================================
+
+Step 1 Open
+
+Server Manager
+↓
+Add Roles and Features
+↓
+Select
+↓
+Windows Server Update Services
+↓
+WSUS Services
+↓
+Database
+↓
+Choose
+↓
+Windows Internal Database
+OR
+SQL Server
+↓
+Choose Content Directory
+Example D:\WSUS
+↓
+Install
+↓
+Launch
+↓
+WSUS Configuration Wizard
+
+=========================================================
+7. INITIAL WSUS CONFIGURATION
+=========================================================
+Configure
+
+✔ Upstream Server
+
+Microsoft Update
+OR
+Another WSUS Server
+↓
+Select Languages
+↓
+English
+↓
+Select Products
+↓
+Windows Server 2022
+↓
+Windows 11
+↓
+Microsoft Office
+↓
+SQL Server
+↓
+Select Update Classifications
+↓
+✔ Critical Updates
+✔ Security Updates
+✔ Definition Updates
+✔ Feature Updates
+✔ Service Packs
+✔ Drivers (Optional)
+↓
+Configure Synchronization Schedule
+↓
+Example Every Day 02:00 AM
+
+=========================================================
+8. WSUS COMPUTER GROUPS
+=========================================================
+
+Purpose: Computer groups allow administrators to deploy updates to specific sets of computers.
+
+Example: Groups
+
+Production
+Testing
+Development
+Servers
+Workstations
+Domain Controllers
+
+=========================================================
+9. GROUPING METHODS
+=========================================================
+
+A. SERVER-SIDE TARGETING
+---------------------------------------------------------
+Definition: The administrator manually assigns computers to WSUS groups.
+
+Workflow
+↓
+Computer Appears
+↓
+Unassigned Computers
+↓
+Administrator
+↓
+Moves Computer
+↓
+Production Group
+↓
+Advantages
+
+✔ Simple
+✔ Good for Small Networks
+
+Disadvantages
+✘ Manual Administration
+✘ Time Consuming
+
+=========================================================
+
+B. CLIENT-SIDE TARGETING
+=========================================================
+
+Definition: Computers automatically join the correct WSUS group using Group Policy.
+Workflow
+↓
+GPO
+↓
+Target Group
+↓
+Client Reads GPO
+↓
+Automatically Registers
+↓
+Correct WSUS Group
+↓
+Advantages
+
+✔ Automatic
+✔ Easy Management
+✔ Best for Large Organizations
+
+=========================================================
+10. CONFIGURE CLIENT-SIDE TARGETING
+=========================================================
+Step 1 Open
+Group Policy Management gpmc.msc
+↓
+Create New GPO
+↓
+WSUS Policy
+↓
+Navigate
+↓
+Computer Configuration
+↓
+Policies
+↓
+Administrative Templates
+↓
+Windows Components
+↓
+Windows Update
+↓
+Manage end user experience
+↓
+Configure
+↓
+Specify intranet Microsoft update service location
+↓
+Example http://WSUS01:8530
+↓
+Enable
+↓
+Enable Client-side Targeting
+↓
+Group Name
+↓
+Production
+
+=========================================================
+11. PATCH MANAGEMENT WORKFLOW
+=========================================================
+
+Step 1
+↓
+Synchronize Update Catalog
+↓
+WSUS downloads update metadata from Microsoft.
+↓
+Review Available Updates
+↓
+Security Updates
+↓
+Critical Updates
+↓
+Feature Updates
+↓
+Test Updates
+↓
+Deploy to
+↓
+Testing Group
+↓
+Verify Applications
+↓
+Check Server Stability
+↓
+Approve Updates
+↓
+Production Group
+↓
+Clients Download Updates
+↓
+Install Updates
+↓
+Restart (If Required)
+↓
+Compliance Reporting
+
+=========================================================
+12. UPDATE APPROVAL OPTIONS
+=========================================================
+
+Approve
+✔ Install
+✔ Uninstall (supported updates only)
+✔ Remove Approval
+✔ Decline
+=========================================================
+13. DEADLINES
+=========================================================
+
+Definition: A deadline forces computers to install approved updates by a specific date and time.
+
+Example Security Update
+↓
+Approved
+↓
+Deadline
+↓
+Friday 10:00 PM
+↓
+Clients Automatically Install
+↓
+Restart (if required)
+
+Benefits
+✔ Compliance
+✔ Security
+✔ Guaranteed Installation
+
+=========================================================
+14. COMMON WSUS PORTS
+=========================================================
+HTTP 8530
+HTTPS 8531
+
+Older WSUS installations may use:
+HTTP 80
+HTTPS 443
+
+=========================================================
+15. USEFUL COMMANDS
+=========================================================
+Force Group Policy Update gpupdate /force
+
+Detect Updates (Older Clients)
+
+wuauclt /detectnow
+wuauclt /reportnow
+
+---------------------------------------------------------
+
+Modern Windows 10/11
+
+UsoClient StartScan
+
+UsoClient StartDownload
+
+UsoClient StartInstall
+
+UsoClient RestartDevice
+
+UsoClient ScanInstallWait
+
+=========================================================
+16. BEST PRACTICES
+=========================================================
+
+✔ Always Test Updates First
+
+✔ Create Separate Test Group
+
+✔ Approve Updates Gradually
+
+✔ Schedule Synchronization
+
+✔ Decline Superseded Updates
+
+✔ Perform Database Maintenance
+
+✔ Clean Up Obsolete Updates
+
+✔ Backup WSUS Regularly
+
+=========================================================
+17. INTERVIEW QUESTIONS
+=========================================================
+
+Q1. What is WSUS?
+
+Answer:
+
+Windows Server Update Services (WSUS) is a Microsoft server
+role used to centrally manage, approve, and distribute
+Microsoft updates to client computers.
+
+---------------------------------------------------------
+
+Q2. What are the database options available in WSUS?
+
+Answer:
+
+1. Windows Internal Database (WID)
+
+2. Microsoft SQL Server
+
+---------------------------------------------------------
+
+Q3. What is the difference between Server-Side Targeting
+and Client-Side Targeting?
+
+Answer:
+
+Server-Side Targeting
+
+• Administrator manually assigns computers to WSUS groups.
+
+Client-Side Targeting
+
+• Group Policy automatically places computers into the
+  correct WSUS computer group.
+
+---------------------------------------------------------
+
+Q4. What is the WSUS patch management workflow?
+
+Answer:
+
+1. Synchronize Update Catalog
+
+2. Review Available Updates
+
+3. Test Updates
+
+4. Approve Updates
+
+5. Deploy to Target Groups
+
+6. Install Updates
+
+7. Restart (if required)
+
+8. Verify Compliance
+
+---------------------------------------------------------
+
+Q5. Why should updates be tested before deployment?
+
+Answer:
+
+Testing helps identify compatibility issues, application
+problems, or system instability before updates are deployed
+to production systems.
+
+---------------------------------------------------------
+
+Q6. Which ports does WSUS use?
+
+Answer:
+
+HTTP  : 8530
+
+HTTPS : 8531
+
+---------------------------------------------------------
+
+Q7. Which Group Policy setting configures clients to use
+the WSUS server?
+
+Answer:
+
+Computer Configuration
+→ Policies
+→ Administrative Templates
+→ Windows Components
+→ Windows Update
+→ Specify intranet Microsoft update service location
+
+=========================================================
+18. REAL-WORLD SCENARIO
+=========================================================
+
+Environment:
+
+1 WSUS Server
+
+300 Client Computers
+
+Computer Groups:
+
+Testing
+
+Production
+
+Domain Controllers
+
+Servers
+
+Workflow:
+
+1. WSUS synchronizes updates from Microsoft every night at
+   2:00 AM.
+
+2. Security updates are approved first for the "Testing"
+   group.
+
+3. After successful testing, updates are approved for
+   "Production", "Servers", and "Domain Controllers".
+
+4. A deadline is configured for Sunday at 11:00 PM.
+
+5. Clients automatically download and install updates from
+   the WSUS server instead of the Internet.
+
+Result:
+
+✔ Reduced Internet bandwidth usage.
+✔ Centralized update management.
+✔ Controlled deployment process.
+✔ Improved security and compliance.
+
+=========================================================
+END OF WSUS 
+=========================================================

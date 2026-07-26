@@ -1,0 +1,185 @@
+=========================================================
+      ACTIVE DIRECTORY (AD DS) – DOMAIN CONTROLLERS
+=========================================================
+
+1. PRIMARY DOMAIN CONTROLLER (PDC EMULATOR)
+---------------------------------------------------------
+
+Definition:
+The PDC Emulator is one of the five FSMO (Flexible Single
+Master Operations) roles in Active Directory. It provides
+backward compatibility and performs several critical domain
+operations.
+
+Functions:
+- Handles password changes immediately.
+- Authenticates users with the latest password.
+- Acts as the default time synchronization source.
+- Processes Group Policy (GPO) updates and edits.
+- Handles account lockouts.
+- Preferred Domain Controller for password authentication.
+- Supports legacy Windows NT clients.
+
+Importance:
+If the PDC Emulator is unavailable:
+- Password changes may not replicate immediately.
+- Time synchronization issues may occur.
+- Group Policy editing may be affected.
+- Authentication delays can occur.
+
+=========================================================
+2. ADDITIONAL DOMAIN CONTROLLER (ADC)
+=========================================================
+
+Definition:
+An Additional Domain Controller is an extra Domain Controller
+within the same Active Directory domain. It maintains a
+writable copy of the Active Directory database.
+
+Functions:
+- Provides fault tolerance.
+- Shares authentication requests.
+- Shares user login traffic.
+- Stores a writable copy of Active Directory.
+- Performs DNS services (if installed).
+- Replicates Active Directory changes automatically.
+
+Replication:
+- Multi-Master Replication
+- Bi-directional Replication
+- Automatic Replication
+
+Advantages:
+- High Availability (HA)
+- Load Balancing
+- Reduces authentication delays
+- Backup if the primary DC fails
+
+=========================================================
+3. READ-ONLY DOMAIN CONTROLLER (RODC)
+=========================================================
+
+Definition:
+A Read-Only Domain Controller contains a read-only copy of
+the Active Directory database.
+
+Database:C:\Windows\NTDS\ntds.dit (Read-Only)
+
+Characteristics:
+- Read-only Active Directory database.
+- Cannot modify Active Directory objects.
+- No password caching by default.
+- Password Replication Policy (PRP) controls which passwords
+  can be cached.
+- Receives replication only from writable Domain Controllers.
+- Does not replicate changes back to writable DCs.
+
+Used In:
+- Branch Offices
+- Remote Offices
+- Unsecured Locations
+- Small Office Sites
+
+Advantages:
+- Increased Security
+- Reduced Risk if Server is Stolen
+- Faster Local Authentication (when passwords are cached)
+- Lower Administrative Risk
+
+=========================================================
+4. CHILD DOMAIN CONTROLLER (CDC)
+=========================================================
+
+Definition:A Child Domain Controller hosts a child domain within an existing Active Directory forest.
+
+Example:Parent Domain:company.com
+Child Domains:uk.company.com;india.company.com;us.company.com
+
+Features:
+- Creates a new child namespace.
+- Has its own Domain Controllers.
+- Shares the same Active Directory forest.
+- Automatically creates a two-way transitive trust with the
+  parent domain.
+- Can have its own users, groups, and policies.
+- Supports centralized administration.
+
+Advantages:
+- Better Administrative Separation
+- Improved Scalability
+- Supports Large Organizations
+- Separate Security Boundaries
+
+=========================================================
+INTERVIEW QUESTIONS
+=========================================================
+
+Q1. What is the PDC Emulator?
+
+Answer:
+The PDC Emulator is an FSMO role responsible for password
+changes, time synchronization, Group Policy updates, account
+lockouts, and legacy client support.
+
+---------------------------------------------------------
+
+Q2. What is an Additional Domain Controller (ADC)?
+
+Answer:
+An Additional Domain Controller is another writable Domain
+Controller in the same domain that provides fault tolerance,
+load balancing, and multi-master replication.
+
+---------------------------------------------------------
+
+Q3. What is Multi-Master Replication?
+
+Answer:
+Multi-Master Replication allows all writable Domain
+Controllers to accept changes and automatically replicate
+those changes to other Domain Controllers.
+
+---------------------------------------------------------
+
+Q4. What is an RODC?
+
+Answer:
+A Read-Only Domain Controller stores a read-only copy of the
+Active Directory database and is designed for branch offices
+or locations with lower physical security.
+
+---------------------------------------------------------
+
+Q5. Does an RODC store user passwords?
+
+Answer:
+No. By default, it does not cache passwords. Passwords are
+cached only if allowed by the Password Replication Policy
+(PRP).
+
+---------------------------------------------------------
+
+Q6. What is a Child Domain?
+
+Answer:
+A Child Domain is a subdomain within a parent domain that
+creates a new namespace while maintaining an automatic
+two-way transitive trust relationship with the parent.
+
+---------------------------------------------------------
+
+Q7. Give an example of a Child Domain.
+
+Answer:
+
+Parent Domain:
+company.com
+
+Child Domains:
+uk.company.com
+india.company.com
+us.company.com
+
+=========================================================
+END OF DOMAIN CONTROLLERS NOTES
+=========================================================

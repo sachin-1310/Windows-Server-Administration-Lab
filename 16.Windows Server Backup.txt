@@ -1,0 +1,454 @@
+=========================================================
+       WINDOWS SERVER BACKUP - COMPLETE NOTES
+           PART 1 & PART 2 (MCSA/Interview)
+=========================================================
+
+1. WHAT IS WINDOWS SERVER BACKUP?
+=========================================================
+Definition: Windows Server Backup (WSB) is a built-in Windows Server feature used to protect servers by creating backups of files,
+folders, volumes, operating systems, applications, and Active Directory.
+
+Purpose:
+✔ Protect Against Data Loss
+✔ Recover Deleted Files
+✔ Recover Operating System
+✔ Disaster Recovery
+✔ Bare Metal Recovery
+✔ Active Directory Recovery
+
+=========================================================
+2. WINDOWS SERVER BACKUP FEATURES
+=========================================================
+Windows Server Backup can perform:
+✔ Full Server Backup
+✔ Custom Backup
+✔ System State Backup
+✔ Bare Metal Recovery
+✔ Volume Backup
+✔ File & Folder Backup
+✔ Scheduled Backup
+✔ One-Time Backup
+
+=========================================================
+3. INSTALL WINDOWS SERVER BACKUP
+=========================================================
+Server Manager
+↓
+Add Roles and Features
+↓
+Features
+↓
+Select Windows Server Backup
+↓
+Install
+---------------------------------------------------------
+Server Manager
+↓
+Tools
+↓
+Windows Server Backup
+OR
+Run wbadmin.msc
+=========================================================
+4. BACKUP TYPES
+=========================================================
+A. FULL BACKUP
+Definition: A Full Backup copies every selected file regardless of whether it has changed.
+
+Archive Bit: Reset
+
+Meaning: After backup, the Archive Bit is cleared because all files have been successfully backed up.
+
+Advantages
+✔ Complete Backup
+✔ Easy Restore
+✔ Fast Restore
+
+Disadvantages
+✘ Longer Backup Time
+✘ Requires More Storage
+Example
+
+Monday Full Backup 100 GB
+Tuesday Full Backup 102 GB
+Wednesday Full Backup 105 GB
+
+=========================================================
+5. INCREMENTAL BACKUP
+=========================================================
+
+Definition: An Incremental Backup copies only files changed since the last Full Backup or Incremental Backup.
+
+Archive Bit: Reset
+
+Advantages
+✔ Fastest Backup
+✔ Least Storage Required
+✔ Efficient for Daily Backups
+
+Disadvantages
+✘ Slowest Restore
+✘ Every Incremental Backup is required for recovery.
+
+Example
+Monday Full Backup 100 GB
+Tuesday Incremental 5 GB
+Wednesday Incremental 2 GB
+Thursday Incremental 3 GB
+
+Restore Requires : Monday + Tuesday + Wednesday + Thursday
+
+=========================================================
+6. DIFFERENTIAL BACKUP
+=========================================================
+
+Definition: A Differential Backup copies all files changed since the last Full Backup.
+
+Archive Bit: Not Reset
+
+Advantages
+✔ Faster Restore
+✔ Easier Recovery
+
+Disadvantages
+✘ Backup Size Increases Daily
+✘ More Storage Required
+
+Example
+
+Monday Full Backup 100 GB
+Tuesday Differential 5 GB
+Wednesday Differential 7 GB
+Thursday Differential 10 GB
+
+Restore Requires
+Monday Full Backup  +  Latest Differential Backup
+
+=========================================================
+7. ARCHIVE BIT
+=========================================================
+
+Definition: The Archive Bit is a file attribute that indicates whether a file has changed since the last backup.
+
+Backup Type              Archive Bit
+Full Backup              Reset
+Incremental Backup       Reset
+Differential Backup      Not Reset
+
+=========================================================
+8. BACKUP COMPARISON
+=========================================================
+Full Backup
+Backup Speed: Slow
+Restore Speed: Fast
+Storage	: Highest
+
+---------------------------------------------------------
+Incremental Backup
+Backup Speed : Fastest
+Restore Speed :Slowest 
+Storage : Lowest
+
+---------------------------------------------------------
+Differential Backup
+Backup Speed : Medium
+Restore Speed :Fast
+Storage : Medium to High
+
+=========================================================
+9. BARE METAL RECOVERY (BMR)
+=========================================================
+Definition: Bare Metal Recovery restores an entire server to new or blank hardware without reinstalling Windows Server.
+
+BMR Includes
+
+✔ Operating System
+✔ System Reserved Partition
+✔ Boot Files
+✔ Installed Applications
+✔ Drivers
+✔ Volumes
+✔ System State
+✔ Registry
+
+Use Cases
+
+✔ Server Hardware Failure
+✔ Motherboard Failure
+✔ Disk Failure
+✔ Disaster Recovery
+
+Example
+Old Server Crashes
+↓
+Replace Hard Disk
+↓
+Boot from Windows Installation Media
+↓
+Select Repair your computer
+↓
+Recover using Bare Metal Backup
+↓
+Server Restored
+
+=========================================================
+10. SYSTEM STATE BACKUP
+=========================================================
+
+Definition: System State Backup protects the critical operating system configuration required to restore Windows Server.
+
+Includes
+
+✔ Active Directory Database (ntds.dit)
+✔ Active Directory Transaction Logs
+✔ SYSVOL Folder
+✔ Windows Registry
+✔ Boot Files
+✔ System Files
+✔ COM+ Class Registration Database
+✔ Certificate Services (if installed)
+✔ IIS Metabase (if installed)
+
+Note: On a Domain Controller, System State Backup is the minimum backup required for Active Directory recovery.
+
+=========================================================
+11. ACTIVE DIRECTORY DATABASE
+=========================================================
+
+Database Location C:\Windows\NTDS\ntds.dit
+Log Files C:\Windows\NTDS\
+Files ntds.dit
+edb.log
+edb.chk
+
+=========================================================
+12. SYSTEM STATE BACKUP COMMAND
+=========================================================
+Backup wbadmin start systemstatebackup -backuptarget:D:
+
+---------------------------------------------------------
+Recovery wbadmin start systemstaterecovery
+
+=========================================================
+13. ACTIVE DIRECTORY RESTORE
+=========================================================
+When restoring Active Directory, the Domain Controller must be booted into:
+Directory Services Restore Mode (DSRM)
+
+=========================================================
+14. NON-AUTHORITATIVE RESTORE
+=========================================================
+
+Definition: A Non-Authoritative Restore restores the Active Directory database from backup and then automatically receives newer
+changes from other Domain Controllers through replication.
+
+Used For
+
+✔ Domain Controller Failure
+✔ Hardware Replacement
+✔ Database Corruption
+
+Process
+Backup
+↓
+Restore Database
+↓
+Restart DC
+↓
+Replication Starts
+↓
+Latest Objects Downloaded
+
+Result Restored DC becomes synchronized with the domain.
+
+=========================================================
+15. AUTHORITATIVE RESTORE
+=========================================================
+Definition: An Authoritative Restore restores selected Active Directory objects and marks them as authoritative so they overwrite
+copies on other Domain Controllers during replication.
+
+Tool Used : ntdsutil
+Purpose : Increase the version number (USN/version metadata) of the restored object so it replicates out to all other DCs.
+
+Used For
+✔ Restore Deleted OU
+✔ Restore Deleted Users
+✔ Restore Deleted Groups
+✔ Restore GPO Objects
+
+Process
+
+Restore Backup
+↓
+Boot into DSRM
+↓
+Run ntdsutil
+↓
+Mark Object Authoritative
+↓
+Restart
+↓
+Replicate to Other DCs
+ ↓
+Result (The restored object overwrites newer copies on all other Domain Controllers.)
+
+=========================================================
+16. DIFFERENCE BETWEEN NON-AUTHORITATIVE &
+AUTHORITATIVE RESTORE
+=========================================================
+Non-Authoritative Restore
+
+Purpose : Recover Domain Controller
+
+Replication
+
+Receives Updates
+
+Version Numbers
+
+Normal
+
+Best For
+
+Server Failure
+
+---------------------------------------------------------
+
+Authoritative Restore
+
+Purpose
+
+Recover Deleted AD Objects
+
+Replication
+
+Sends Updates
+
+Version Numbers
+
+Increased
+
+Best For
+
+Deleted Users
+
+Deleted OUs
+
+Deleted Groups
+
+=========================================================
+17. COMMON WINDOWS SERVER BACKUP COMMANDS
+========================================================
+Open Windows Server Backup : wbadmin.msc
+
+---------------------------------------------------------
+View Backup Versions  : wbadmin get versions
+
+---------------------------------------------------------
+Start System State Backup : wbadmin start systemstatebackup
+
+---------------------------------------------------------
+Start Bare Metal Backup : wbadmin start backup
+
+---------------------------------------------------------
+Recover System State : wbadmin start systemstaterecovery
+
+---------------------------------------------------------
+View Backup Status : wbadmin get status
+
+=========================================================
+18. INTERVIEW QUESTIONS
+=========================================================
+Q1. What is Windows Server Backup?
+
+Answer: Windows Server Backup is a built-in Windows Server feature used to back up and restore files, folders, volumes, system
+state, and the entire operating system.
+
+---------------------------------------------------------
+Q2. What is the difference between Full, Incremental and Differential Backup?
+
+Answer:
+
+Full Backup
+• Backs up all selected files.
+• Resets Archive Bit.
+• Fast restore.
+• Largest backup size.
+
+Incremental Backup
+• Backs up changes since the last Full or Incremental backup.
+• Resets Archive Bit.
+• Smallest backup size.
+• Slowest restore because every incremental backup is required.
+
+Differential Backup
+• Backs up changes since the last Full backup.
+• Does not reset Archive Bit.
+• Backup grows larger over time.
+• Restore requires only the Full backup and the latest
+  Differential backup.
+
+---------------------------------------------------------
+Q3. What is Bare Metal Recovery (BMR)?
+Answer: Bare Metal Recovery restores the entire operating system, system state, boot files, applications, and volumes to new or blank hardware.
+
+---------------------------------------------------------
+Q4. What is included in a System State Backup?
+
+Answer:
+• Active Directory Database (NTDS.dit)
+• Active Directory Logs
+• SYSVOL
+• Registry
+• Boot Files
+• System Files
+• COM+ Database
+• Certificate Services (if installed)
+• IIS Metabase (if installed)
+
+---------------------------------------------------------
+Q5. What is the difference between Non-Authoritative and Authoritative Restore?
+Answer: Non-Authoritative Restore
+• Restores the Domain Controller.
+• Receives newer updates from other DCs through replication.
+• Default restore method.
+
+Authoritative Restore
+• Restores deleted Active Directory objects.
+• Uses NTDSUTIL to mark objects as authoritative.
+• Replicates restored objects to all other DCs, replacing their copies.
+
+---------------------------------------------------------
+Q6. Which tool is used for an Authoritative Restore?
+Answer: NTDSUTIL
+
+---------------------------------------------------------
+Q7. Which mode is required before restoring Active Directory?
+Answer: Directory Services Restore Mode (DSRM)
+
+=========================================================
+19. REAL-WORLD SCENARIO
+=========================================================
+
+Scenario 1: A Domain Controller's hard disk fails.
+
+Solution:
+✔ Replace the disk.
+✔ Perform a Bare Metal Recovery (BMR).
+✔ Restart the server.
+✔ Active Directory synchronizes using a Non-Authoritative Restore.
+
+---------------------------------------------------------
+
+Scenario 2: The "HR" Organizational Unit is accidentally deleted.
+
+Solution:
+✔ Boot the Domain Controller into DSRM.
+✔ Restore the System State Backup.
+✔ Use NTDSUTIL to perform an Authoritative Restore of the HR OU.
+✔ Restart the Domain Controller.
+✔ The restored OU replicates to all other Domain Controllers.
+
+=========================================================
+END OF WINDOWS SERVER BACKUP NOTES
+=========================================================

@@ -1,0 +1,302 @@
+=========================================================
+      USERS, GROUPS & ORGANIZATIONAL UNITS (OUs)
+=========================================================
+
+1. USERS
+---------------------------------------------------------
+
+Definition:  User is an Active Directory object that represents an
+individual person or service account used to access network
+resources.
+Types of Users:
+- Domain User
+- Local User
+- Service Account
+- Managed Service Account (MSA)
+- Group Managed Service Account (gMSA)
+
+Common User Properties:
+- Username (Logon Name)
+- Password
+- Full Name
+- Email Address
+- Department
+- Job Title
+- Phone Number
+
+Common User Management Tasks:
+- Create User
+- Modify User
+- Disable User
+- Enable User
+- Unlock User
+- Reset Password
+- Delete User
+- Move User to another OU
+
+=========================================================
+2. ORGANIZATIONAL UNIT (OU)
+=========================================================
+
+Definition: An Organizational Unit (OU) is a logical container in Active
+Directory used to organize users, computers, groups, and
+other objects.
+
+Purpose:
+- Organize Active Directory objects.
+- Delegate administrative permissions.
+- Apply Group Policies (GPOs).
+- Simplify administration.
+- Separate departments or locations.
+
+Example:
+Company.local
+│
+├── HR
+├── IT
+├── Finance
+├── Sales
+└── Servers
+
+Advantages:
+- Easy Administration
+- GPO Management
+- Permission Delegation
+- Better Organization
+- Scalability
+
+Note:OU are logical containers only. They do not create security boundaries.
+
+=========================================================
+3. GROUPS
+=========================================================
+
+Definition:
+Groups are collections of user, computer, or service accounts used to simplify permission management.
+Instead of assigning permissions to individual users,
+permissions are assigned to groups.
+
+=========================================================
+4. GROUP TYPES
+=========================================================
+
+A. Security Groups
+
+Purpose:Used to assign permissions to resources.
+
+Examples:
+- Shared Folder Access
+- Printer Access
+- NTFS Permissions
+- File Server Access
+- Application Access
+
+Example:
+HR_Read
+Finance_Modify
+IT_Admins
+
+---------------------------------------------------------
+
+B. Distribution Groups
+----------------------
+
+Purpose:Used only for email distribution.
+
+Characteristics:
+- Cannot assign permissions.
+- Used with Microsoft Exchange.
+- Sends emails to multiple users.
+
+Example:
+HR-Team
+Sales-Team
+Managers
+
+=========================================================
+5. GROUP SCOPES
+=========================================================
+
+A. Domain Local Group (DL)
+--------------------------
+
+Purpose:Assign permissions to resources within the local domain.
+
+Members Can Include:
+- Users
+- Global Groups
+- Universal Groups
+- Domain Local Groups (same domain)
+
+Used For:Resource Permissions
+
+Example:
+Shared Folder Permission
+
+=========================================================
+
+B. Global Group (G)
+-------------------
+
+Purpose:Groups users with similar job roles from the same domain.
+
+Members:
+- Users
+- Global Groups
+
+Used For:Department-based grouping.
+
+Examples:
+HR_Users
+IT_Users
+Finance_Users
+
+=========================================================
+
+C. Universal Group (U)
+----------------------
+
+Purpose: Provides access across multiple domains within the same forest
+
+Members:
+- Users
+- Global Groups
+- Universal Groups
+Used For:Large organizations with multiple domains.
+
+Example:All_IT_Employees
+
+=========================================================
+6. AGDLP RULE
+=========================================================
+
+AGDLP stands for:
+
+A  = Accounts
+G  = Global Groups
+DL = Domain Local Groups
+P  = Permissions
+
+Flow:
+
+Accounts
+     ↓
+Global Group
+     ↓
+Domain Local Group
+     ↓
+Permissions
+
+Example: user
+Sachin
+  ↓
+Global Group:
+IT_Users
+   ↓
+Domain Local Group:
+Server_Admins
+      ↓
+
+Permission:Modify Access on File Server
+
+Advantages:
+- Simplifies permission management.
+- Easy to add/remove users.
+- Follows Microsoft's best practice.
+- Reduces administrative effort.
+
+=========================================================
+7. INTERVIEW QUESTIONS
+=========================================================
+
+Q1. What is an Organizational Unit (OU)?
+
+Answer:An OU is a logical container used to organize Active
+Directory objects, delegate administrative permissions,and apply Group Policies (GPOs).
+
+---------------------------------------------------------
+
+Q2. Can an OU create a security boundary?
+Answer:
+No.
+Only Domains and Forests create security boundaries.
+OUs are used only for administration and policy management.
+
+---------------------------------------------------------
+
+Q3. What are the two types of Active Directory groups?
+
+Answer:
+1. Security Group
+2. Distribution Group
+
+---------------------------------------------------------
+
+Q4. What is a Security Group?
+
+Answer:
+A Security Group is used to assign permissions to resources
+such as shared folders, printers, NTFS files, and
+applications.
+
+---------------------------------------------------------
+
+Q5. What is a Distribution Group?
+
+Answer:
+A Distribution Group is used only for email distribution and
+cannot be used to assign security permissions.
+
+---------------------------------------------------------
+
+Q6. What are the three Group Scopes?
+
+Answer:
+- Domain Local
+- Global
+- Universal
+
+---------------------------------------------------------
+
+Q7. What is a Global Group?
+
+Answer:
+A Global Group contains users with similar job roles from
+the same domain.
+
+---------------------------------------------------------
+
+Q8. What is a Domain Local Group?
+
+Answer:
+A Domain Local Group is used to assign permissions to
+resources located within its own domain.
+
+---------------------------------------------------------
+
+Q9. What is a Universal Group?
+
+Answer:
+A Universal Group is used to grant access across multiple
+domains within the same Active Directory forest.
+
+---------------------------------------------------------
+
+Q10. Explain the AGDLP Rule.
+
+Answer:
+
+Accounts
+   ↓
+Global Groups
+   ↓
+Domain Local Groups
+   ↓
+Permissions
+
+This Microsoft best practice simplifies user and permission
+management in Active Directory.
+
+=========================================================
+END OF USERS, GROUPS & ORGANIZATIONAL UNITS (OUs)
+=========================================================

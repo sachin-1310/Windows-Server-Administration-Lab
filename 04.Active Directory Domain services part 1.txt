@@ -1,0 +1,220 @@
+=========================================================
+        ACTIVE DIRECTORY (AD DS) – PART 1
+=========================================================
+
+1. WHAT IS ACTIVE DIRECTORY?
+Active Directory Domain Services (AD DS) is develops by Microsoft's its is centralized directory service used to manage:
+- Users - Computers - Groups- Printers- Shared Folders- Policies- Authentication- Authorization
+It allows administrators to manage all network resources from one central location.
+
+==================================================================================================================
+2. ACTIVE DIRECTORY DATABASE
+Database File: C:\Windows\NTDS\ntds.dit
+This database stores:
+- Users
+- Computers
+- Groups
+- Organizational Units (OU)
+- Security Identifiers (SID)
+- Password Hashes
+- Group Policies
+- Domain Information
+
+Transaction Log Location: C:\Windows\NTDS\
+
+Important Files:
+- ntds.dit
+- edb.log
+- edb.chk
+- Res1.log
+- Res2.log
+
+=========================================================
+3. DOMAIN CONTROLLER (DC)
+=========================================================
+
+A Domain Controller (DC) is a Windows Server that stores the Active Directory database and authenticates users.
+Responsibilities:
+- User Authentication
+- Computer Authentication
+- Group Policy Processing
+- DNS Integration
+- Active Directory Replication
+- LDAP Services
+- Kerberos Authentication
+
+=========================================================
+4. ACTIVE DIRECTORY AUTHENTICATION
+=========================================================
+
+A. Kerberos v5 Default authentication protocol.
+Uses:
+- Ticket Granting Ticket (TGT)
+- Service Ticket
+
+Port:
+TCP/UDP 88
+
+Advantages:
+- Secure
+- Faster
+- Mutual Authentication
+
+---------------------------------------------------------
+
+B. NTLM Legacy authentication protocol.
+
+Used When:
+- Kerberos fails
+- Older operating systems
+- Workgroup authentication
+
+Port:
+TCP 445
+
+=========================================================
+5. REQUIREMENTS BEFORE JOINING A DOMAIN
+=========================================================
+
+✔ Active Directory installed
+
+✔ Domain Controller available
+
+✔ DNS Server configured
+
+✔ Client IP configured
+
+✔ Client Preferred DNS points to Domain Controller
+
+✔ Network connectivity between client and server
+
+=========================================================
+6. DOMAIN JOIN PROCESS
+=========================================================
+
+Step 1 Configure Preferred DNS
+Example:192.168.1.10(Domain Controller IP)
+
+Step 2 Open System Properties
+Run:→sysdm.cpl
+→ Go to:Computer Name
+→ Change
+→ Select Domain → Enter Domain Name
+→Example:example.local
+
+Step 4 Enter Domain Administrator credentials.
+
+Username: Administrator
+Password:********
+
+Step 5 After successful authentication:
+
+- Computer object is created in Active Directory.
+- Stored inside "Computers" container or selected OU.
+
+Step 6 Restart the Computer.
+
+Step 7 Login using: username@example.local
+	Password:
+
+=========================================================
+7. WHAT HAPPENS DURING DOMAIN JOIN?
+=========================================================
+
+1. Client contacts DNS Server.
+2. DNS locates the Domain Controller.
+3. Client authenticates using Domain Admin credentials.
+4. Computer object is created in Active Directory.
+5. Secure trust relationship is established.
+6. Machine account password is generated.
+7. Domain information is stored locally.
+8. Computer restarts.
+9. Domain login becomes available.
+
+=========================================================
+8. VERIFY DOMAIN JOIN
+=========================================================
+Command Prompt: 
+whoami
+hostname 
+echo %logonserver%
+systeminfo
+ifconfig /all
+---------------------------------------------------------
+PowerShell:
+(Get-WmiObject Win32_ComputerSystem).PartOfDomain
+
+Get-ComputerInfo
+
+=========================================================
+9. USEFUL MMC COMMANDS
+=========================================================
+
+Active Directory Users and Computers
+dsa.msc
+
+DNS Manager
+dnsmgmt.msc
+
+Group Policy Management
+gpmc.msc
+
+System Properties
+sysdm.cpl
+
+Computer Management
+compmgmt.msc
+
+=========================================================
+10. INTERVIEW QUESTIONS
+=========================================================
+
+Q1. Where is the Active Directory database stored?
+Answer:C:\Windows\NTDS\ntds.dit
+---------------------------------------------------------
+Q2. Which authentication protocols are used in Active Directory?
+Answer:
+- Kerberos v5 (Default)
+- NTLM (Fallback)
+---------------------------------------------------------
+Q3. Why should the client DNS point to the Domain Controller?
+Answer: Because clients locate the Domain Controller through DNS.If DNS is incorrect, the client cannot find the domain,
+authenticate users, or join the domain.
+
+---------------------------------------------------------
+Q4. What happens when a computer joins a domain?
+Answer:
+- Computer object is created in Active Directory.
+- Secure trust relationship is established.
+- Machine account password is generated.
+- Computer becomes a domain member.
+
+---------------------------------------------------------
+Q5. Which command opens Active Directory Usersand Computers?
+Answer:dsa.msc
+
+---------------------------------------------------------
+
+Q6. Which command opens DNS Manager?
+Answer:dnsmgmt.msc
+
+---------------------------------------------------------
+
+Q7. Which command opens Group Policy Management?
+Answer:gpmc.msc
+
+---------------------------------------------------------
+
+Q8. How do you verify that a computer has joined the domain?
+
+Answer:
+
+Command Prompt:
+systeminfo
+echo %logonserver%
+PowerShell:
+(Get-WmiObject Win32_ComputerSystem).PartOfDomain
+
+=========================================================
+END OF ACTIVE DIRECTORY (AD DS) – PART 1
+=========================================================

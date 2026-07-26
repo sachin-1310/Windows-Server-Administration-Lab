@@ -1,0 +1,70 @@
+DHCP (Dynamic Host Configuration Protocol) - MCSA / Windows Server Notes
+
+1.  What is DHCP? 
+	DHCP automatically assigns IP configuration to client computers. It reduces manual IP configuration and prevents IP conflicts.
+	Protocol: DHCP Server Port : UDP 67 Client Port : UDP 68
+	Information Assigned: - IP Address - Subnet Mask - Default Gateway - DNS Server - Lease Duration
+
+2. The DORA Process
+	Step 1: Discover - Client broadcasts a DHCP Discover message (255.255.255.255) - Searches for an available DHCP Server.
+	Step 2: Offer - DHCP Server offers: * IP Address * Subnet Mask * Default Gateway * DNS Server * Lease Time
+	Step 3: Request - Client broadcasts that it accepts the offered IP address.
+	Step 4: Acknowledge (ACK) - DHCP Server confirms the lease. - IP address is leased and mapped to the client’s MAC address.
+------------------------------------------------------------------------------------------------------------------------------------
+3. DHCP Scope
+A DHCP Scope is a range of IP addresses that a DHCP server can lease to clients on a particular subnet. Example: 192.168.1.100 - 192.168.1.200
+Create the scope using below step
+win + R
+dhcpmgmt.msc
+Expand your server.
+Expand IPv4.
+Right-click IPv4.
+Select New Scope.
+The New Scope Wizard opens
+add new scope and finish
+
+Scope Components
+
+Range - Continuous block of IP addresses available for lease. Start IP : 192.168.1.100 End IP   : 192.168.1.200 Subnet Mask:255.255.255.0 CIDR:/24
+
+Exclusion Range - IP addresses excluded from automatic assignment.
+
+Reservation - Permanently assigns the same IP address to a specific MAC Address.
+
+Scope Options Common options include: 003 - Default Gateway (Router) 006 - DNS Server 015 - DNS Domain Name
+-------------------------------------------------------------------------------------------------------------------
+Lease Duration  Determines how long a client can use an IP address before renewal.  8 Days (Default)
+-----------------------------------------------------------------------------------------------------------------
+4 DHCP Relay Agent ? Why is it required?
+:Routers do not forward Layer 2 broadcasts. Therefore DHCP Discover packets cannot cross subnets.
+A DHCP Relay Agent receives the client’s broadcast, converts it into a unicast packet, and forwards it to the DHCP Server.
+This allows one DHCP Server to serve multiple subnets.
+--------------------------------------------------------------------------------------------------------------------
+5.DHCP Relay Process
+  
+Client | Broadcast Discover | Relay Agent | Unicast | DHCP Server |Offer -> Relay -> Client
+
+--------------------------------------------------------------------------------------------------------------------
+6.Useful Windows Commands
+ipconfig /all 
+ipconfig /release 
+ipconfig /renew 
+ipconfig /flushdns
+Get-DhcpServerv4Scope Get-DhcpServerv4Lease Get-DhcpServerv4Reservation
+------------------------------------------------------------------------------------------------------------------
+8.Interview Questions
+1.  What is DHCP?
+2.  Which ports does DHCP use?
+3.  Explain the DORA process.
+4.  What is a DHCP Scope?
+5.  Difference between Reservation and Exclusion?
+
+| Reservation                                           | Exclusion                                                        |
+| ----------------------------------------------------- | ---------------------------------------------------------------- |
+| Assigns a fixed IP address to a specific MAC address. | Prevents certain IP addresses from being assigned automatically. |
+| Device always receives the same IP.                   | IP addresses remain unused by DHCP.                              |
+| Used for printers, servers, CCTV, etc.                | Used for manually configured (static) devices.                   |
+
+6.  What are Scope Options 003, 006 and 015?
+7.  Why is a DHCP Relay Agent required?
+8.  Can a router forward DHCP broadcasts? why 
