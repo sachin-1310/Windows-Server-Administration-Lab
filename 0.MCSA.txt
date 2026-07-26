@@ -1,0 +1,225 @@
+================================================================================
+                      MCSA COMPLETE REVISION STUDY GUIDE
+================================================================================
+
+--------------------------------------------------------------------------------
+1. NETWORKING
+--------------------------------------------------------------------------------
+
+IP ADDRESSING EXPLAINED
+* IPv4 Address Structure:
+  - 32-bit logical address written in dotted-decimal format (4 octets, 8 bits each).
+  - Consists of two parts: Network ID (identifies the subnet) and Host ID (identifies the specific device).
+* Subnetting & Subnet Mask:
+  - Mask (e.g., 255.255.255.0 or /24) separates Network bits (1s) from Host bits (0s).
+  - Classful Classes:
+    - Class A: 1.0.0.0 to 126.255.255.255 (Default Mask: 255.0.0.0 / /8)
+    - Class B: 128.0.0.0 to 191.255.255.255 (Default Mask: 255.255.0.0 / /16)
+    - Class C: 192.0.0.0 to 223.255.255.255 (Default Mask: 255.255.255.0 / /24)
+    - Class D: 224.0.0.0 to 239.255.255.255 (Multicast)
+    - Class E: 240.0.0.0 to 255.255.255.255 (Research/Experimental)
+* Private IP Ranges (RFC 1918 - Non-routable on Public Internet):
+  - Class A: 10.0.0.0 - 10.255.255.255
+  - Class B: 172.16.0.0 - 172.31.255.255
+  - Class C: 192.168.0.0 - 192.168.255.255
+* Special IP Addresses:
+  - Loopback Address: 127.0.0.1 (Used for self-testing network protocol stacks).
+  - APIPA (Automatic Private IP Addressing): 169.254.0.1 - 169.254.255.254 (Assigned by Windows when DHCP server is unreachable).
+
+DNS SERVER FUNDAMENTALS
+* DNS Overview:
+  - Application layer protocol running over UDP/TCP Port 53.
+  - Resolves Fully Qualified Domain Names (FQDN) into IP addresses and vice versa.
+* DNS Query Resolution Types:
+  - Recursive Query: Client asks DNS server for resolution. Server MUST return either the exact IP or an error.
+  - Iterative Query: DNS server asks another server. The queried server returns the best referral it has.
+* Lookup Zones:
+  - Forward Lookup Zone: Resolves Hostname -> IP Address.
+  - Reverse Lookup Zone: Resolves IP Address -> Hostname (Uses in-addr.arpa domain).
+* Zone Storage & Replication Types:
+  - Primary Zone: Master copy, read-write. Stored in a flat text file (.dns).
+  - Secondary Zone: Read-only replica used for load balancing/redundancy; updated via Zone Transfer (AXFR/IXFR).
+  - Active Directory-Integrated Zone: Stored inside the AD database (ntds.dit). Enables multi-master replication and secure updates.
+  - Stub Zone: Contains only records necessary to identify authoritative servers (SOA, NS, and host A records).
+
+DNS RESOURCE RECORDS & MANAGEMENT
+* Core DNS Record Types:
+  - A Record: Maps FQDN to IPv4 address.
+  - AAAA Record: Maps FQDN to IPv6 address.
+  - CNAME (Canonical Name): Alias pointing to another A record.
+  - MX (Mail Exchanger): Points to mail servers (includes priority values).
+  - PTR (Pointer): Located in Reverse Lookup Zones; maps IP address back to FQDN.
+  - NS (Name Server): Identifies authoritative DNS servers for a zone.
+  - SOA (Start of Authority): Contains administrative info (Primary NS, Serial Number, Refresh/Retry intervals, TTL).
+  - SRV (Service Location): Locates network services (e.g., Kerberos, LDAP) for AD domain logins.
+
+ADVANCED DNS & TROUBLESHOOTING
+* Forwarders vs. Conditional Forwarders:
+  - Standard Forwarder: Directs unresolved queries to external DNS servers (e.g., 8.8.8.8).
+  - Conditional Forwarder: Directs queries for a specific domain name directly to specified external IP addresses.
+* Root Hints:
+  - Pre-configured list of 13 internet root DNS server clusters used as a fallback if no forwarders are configured.
+* Essential Commands:
+  - nslookup (interactive DNS query tool)
+  - ipconfig /flushdns (clears local client DNS cache)
+  - ipconfig /displaydns (shows local DNS cache)
+  - dnscmd (command-line tool for Windows DNS management)
+
+DHCP PART 1 (DYNAMIC HOST CONFIGURATION PROTOCOL)
+* Overview:
+  - Runs on UDP Port 67 (Server) and UDP Port 68 (Client). Automates IP configuration assignment.
+* The DORA Process:
+  1. Discover: Client broadcasts (255.255.255.255) looking for an active DHCP server.
+  2. Offer: DHCP server offers IP, Subnet Mask, Default Gateway, DNS, and Lease Duration.
+  3. Request: Client broadcasts acceptance of the offer.
+  4. Acknowledge (ACK): Server confirms lease and binds IP to client MAC address.
+* DHCP Scope Parameters:
+  - Range: Continuous block of IP addresses configured for lease.
+  - Exclusions: Specific IPs within a scope excluded from auto-assignment.
+  - Reservations: Permanent IP assignment tied to a specific device MAC address.
+  - Scope Options: Router/Gateway (003), DNS Servers (006), Domain Name (015).
+
+DHCP PART 2 - RELAY AGENT
+* The Router Problem:
+  - Routers block Layer-2 broadcast traffic (255.255.255.255), preventing DHCP Discover messages from crossing subnets.
+* DHCP Relay Agent Role:
+  - Service on a router or local server on the remote subnet.
+  - Captures local DHCP broadcasts, encapsulates them into unicast IP packets, and forwards them directly to the central DHCP server.
+
+
+--------------------------------------------------------------------------------
+2. ACTIVE DIRECTORY DOMAIN SERVICES (AD DS)
+--------------------------------------------------------------------------------
+
+ACTIVE DIRECTORY PART 1
+* Database Location:
+  - Stored at C:\Windows\NTDS\ntds.dit (with transaction logs edb.log).
+* Core Concepts:
+  - Domain Controller (DC): Server holding the Active Directory database.
+  - Kerberos v5 & NTLM: Primary authentication protocols.
+* Joining Domain Process:
+  1. Set client DNS to point to the Domain Controller IP.
+  2. System Properties -> Change Domain -> Enter domain FQDN.
+  3. Enter Domain Admin credentials. Computer object is created in AD.
+
+ACTIVE DIRECTORY PART 2 (DC TYPES)
+* PDC Emulator: FSMO role handling password changes immediately, time sync, and GPO edits.
+* ADC (Additional Domain Controller): Secondary DC for fault tolerance and load balancing. Multi-master bi-directional replication.
+* RODC (Read-Only Domain Controller): Read-only copy of ntds.dit. No password caching by default. Ideal for insecure branch offices.
+* CDC (Child Domain Controller): Creates a new child namespace (e.g., uk.company.com) under a parent domain with automatic 2-way transitive trust.
+
+USERS, GROUPS, AND ORGANIZATIONAL UNITS (OUs)
+* Organizational Units (OUs): Containers used to organize objects, delegate permissions, and link Group Policies (GPOs).
+* Group Types:
+  - Security Groups: Used to assign access permissions to resources.
+  - Distribution Groups: Strictly for email distribution lists.
+* Group Scopes (AGDLP Rule):
+  - Domain Local: Assigns permissions to local domain resources.
+  - Global: Groups accounts with similar roles in the same domain.
+  - Universal: Grants access across multiple domains in a forest.
+  - Strategy: Accounts (A) -> Global Groups (G) -> Domain Local Groups (DL) -> Permissions (P).
+
+AD TRUST RELATIONSHIPS
+* Trust Characteristics:
+  - Direction: One-Way (Domain A trusts Domain B) or Two-Way (bidirectional).
+  - Transitivity: Transitive (flows automatically through parent/child domains) or Non-Transitive (restricted strictly to two domain endpoints).
+
+AD FOREST TRUST (ONE-WAY & TWO-WAY)
+* Forest Trust Purpose: Connects two distinct root domain forests (e.g., during company mergers).
+* One-Way Forest Trust: Trusting Domain (Resource Forest) trusts Trusted Domain (Account Forest).
+* Two-Way Forest Trust: Bidirectional transitive authentication between all domains in both forests.
+
+
+--------------------------------------------------------------------------------
+GROUP POLICY MANAGEMENT
+--------------------------------------------------------------------------------
+
+GROUP POLICY OBJECT (GPO)
+* Order of Precedence (LSDOU):
+  1. Local Policy
+  2. Site Policy
+  3. Domain Policy
+  4. Organizational Unit (OU) Policy
+  - Rule: Last policy applied wins.
+  - Exceptions: Block Inheritance prevents higher GPOs from applying; Enforced forces a GPO to apply regardless.
+* GPO Sections:
+  - Computer Configuration: Startup scripts, security baseline, software deployment (applies at boot).
+  - User Configuration: Wallpaper, mapped drives, control panel restrictions (applies at sign-in).
+* Commands:
+  - gpupdate /force (forces immediate GPO refresh)
+  - gpresult /r (displays applied policies)
+
+
+--------------------------------------------------------------------------------
+STORAGE & FILE SERVICES
+--------------------------------------------------------------------------------
+
+RAID STORAGE
+* Software vs. Hardware RAID:
+  - Software RAID: Managed by Windows OS (Disk Management/Storage Spaces). Uses host system CPU/RAM.
+  - Hardware RAID: Managed by dedicated RAID hardware controller card with onboard cache. Superior performance.
+* RAID Levels:
+  - RAID 0 (Striping): Min 2 disks. Speed focus. 0 fault tolerance.
+  - RAID 1 (Mirroring): Min 2 disks. 1 disk failure tolerance. 50% capacity.
+  - RAID 5 (Striping with Parity): Min 3 disks. 1 disk failure tolerance. Capacity = (N-1) * Size.
+  - RAID 10 (Striping + Mirroring): Min 4 disks. Up to 50% failure tolerance. High performance and security.
+
+FILE SERVER & ADVANCED SHARING
+* Permissions:
+  - Share Permissions: Network access only (Read, Change, Full Control).
+  - NTFS Permissions: Local & Network access (Read, Write, Modify, Full Control, etc.).
+  - Effective Rule: Most Restrictive permission wins between Share and NTFS over network.
+* Access-Based Enumeration (ABE): Hides files/folders from users who lack Read permissions.
+* Volume Shadow Copy (VSS): Enables automated point-in-time volume snapshots for file recovery.
+
+DFS SERVER, NAMESPACE, & REPLICATION
+* DFS Namespace (DFS-N): Groups shared folders across multiple servers into a unified path (e.g., \\domain.com\Shares\Public).
+* DFS Replication (DFS-R): Multi-master replication engine using Remote Differential Compression (RDC) to sync file changes efficiently over WAN/LAN.
+
+
+--------------------------------------------------------------------------------
+UPDATE MANAGEMENT & CONNECTIVITY
+--------------------------------------------------------------------------------
+
+WSUS SERVER PART 1
+* Purpose: Windows Server Update Services centralizes Microsoft patch downloads, testing, and distribution to network clients.
+* Database Options: Windows Internal Database (WID) or Microsoft SQL Server.
+
+WSUS PART 2 (PATCH MANAGEMENT)
+* Grouping Modes:
+  - Server-Side Targeting: Admin manually moves computers into groups in WSUS.
+  - Client-Side Targeting: Group Policy (GPO) automatically assigns devices to WSUS target groups.
+* Workflow: Sync Catalog -> Test Patches -> Approve for Target Groups -> Enforce Deadlines.
+
+VIRTUAL PRIVATE NETWORK (VPN)
+* Purpose: Encrypted tunnel connecting remote clients to private internal networks over public internet.
+* Protocols:
+  - PPTP: Legacy/Insecure (Port 1723).
+  - L2TP/IPsec: Secure with pre-shared keys or certificates (UDP 500/4500).
+  - SSTP: Uses SSL/TLS over TCP Port 443; easily bypasses firewalls.
+  - IKEv2: Fast reconnection support via MOBIKE.
+* Server Role: Routing and Remote Access Service (RRAS).
+
+
+--------------------------------------------------------------------------------
+BACKUP & DATA RECOVERY
+--------------------------------------------------------------------------------
+
+WINDOWS SERVER BACKUP PART 1
+* Backup Types & Archive Bit:
+  - Full Backup: Backs up all selected files. Resets archive bit.
+  - Incremental Backup: Backs up files changed since last full or incremental backup. Resets archive bit. Fastest backup, slowest restore.
+  - Differential Backup: Backs up files changed since last full backup. Does NOT reset archive bit. Larger size, faster restore.
+* Bare Metal Recovery (BMR): Captures entire system state, OS drive, and volumes for restore onto bare hardware.
+
+WINDOWS SERVER BACKUP PART 2 - SYSTEM STATE & RESTORES
+* System State Backup Includes:
+  - Active Directory database (ntds.dit) & logs
+  - SYSVOL folder
+  - Registry
+  - Boot and System Files
+  - COM+ Class Registration Database
+* AD Restore Types:
+  - Non-Authoritative Restore: Default mode (DSRM). Restores DB, then pulls newer replication updates from other DCs.
+  - Authoritative Restore: Uses ntdsutil to bump object version numbers, forcing restored objects to replicate OUT and overwrite other DCs.
+================================================================================
